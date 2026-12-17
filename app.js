@@ -46,8 +46,8 @@ const SOUNDS = [
   // Calm
   N('calm-rain','Stress-Free Rain','Calm','drop','rain',{freq:1400},'Soft rain, nothing else to decide'),
   N('ocean-breath','Ocean Breath','Calm','waves','noise',{kind:'pink',filter:'lowpass',freq:700,lfo:0.09,lfoDepth:0.5},'Slow waves that breathe with you'),
-  N('soft-wind','Soft Wind','Calm','wind','noise',{kind:'pink',filter:'bandpass',freq:500,q:0.6,lfo:0.05,lfoDepth:0.4},'Gentle air moving past'),
-  N('fireplace','Fireplace','Calm','flame','crackle',{freq:500},'Warm crackles, cozy room'),
+  N('soft-wind','Soft Wind','Calm','wind','wind',{freq:480},'Real gusts, gentle air moving past'),
+  N('fireplace','Fireplace','Calm','flame','fire',{freq:420},'Real crackling fire, cozy room'),
   N('singing-bowl','Singing Bowl','Calm','sparkle','bowl',{freq:174},'Slow bowl tones, long decay'),
   N('calm-pad','Calm Pad','Calm','heart','pad',{root:174.61,slow:0.0625},'Warm chords on a breathing cycle'),
   N('gentle-stream','Gentle Stream','Calm','waves','noise',{kind:'white',filter:'bandpass',freq:900,q:0.5},'Small water over stones'),
@@ -59,7 +59,7 @@ const SOUNDS = [
   N('white-noise','White Noise','Focus','waves','noise',{kind:'white',filter:'lowpass',freq:6000},'Bright, even, masking'),
   N('pink-noise','Pink Noise','Focus','waves','noise',{kind:'pink',filter:'lowpass',freq:3000},'Softer than white, balanced'),
   N('focus-pad','Focus Pad','Focus','target','pad',{root:130.81,slow:0.05},'Steady warm chords for work'),
-  N('lofi-chords','Lo-Fi Chords','Focus','music','arp',{notes:[261.63,329.63,392,493.88],step:1.6,wave:'triangle',soft:1},'Slow jazzy chord tones'),
+  N('lofi-chords','Lo-Fi Piano','Focus','music','piano',{root:261.63,slow:0.8},'Dusty slow piano chords'),
   N('deep-work','Deep Work Drone','Focus','target','drone',{freq:98},'Low steady drone, zero surprises'),
   N('rain-window','Rain on Window','Focus','drop','rain',{freq:900},'Rain from inside a warm room'),
   N('soft-percussion','Soft Percussion','Focus','music','beat',{bpm:72,energy:0.25},'Barely-there pulse to pace you'),
@@ -72,7 +72,7 @@ const SOUNDS = [
   N('moon-pad','Moon Pad','Sleep','moon','pad',{root:110,slow:0.045},'Low sleepy chords'),
   N('dream-drone','Dream Drone','Sleep','star','drone',{freq:82.41},'Sub-soft dream hum'),
   N('soft-thunder','Soft Thunder','Sleep','waves','noise',{kind:'brown',filter:'lowpass',freq:180,lfo:0.04,lfoDepth:0.7},'Far-away rumble'),
-  N('sleepy-piano','Sleepy Piano','Sleep','music','arp',{notes:[261.63,329.63,392,329.63],step:2.2,wave:'triangle',soft:1},'Slow single notes'),
+  N('sleepy-piano','Sleepy Piano','Sleep','music','piano',{root:261.63,slow:1},'Slow real piano notes, lots of space'),
   N('cozy-hum','Cozy Hum','Sleep','heart','drone',{freq:65.41},'Warm low hum'),
   N('starlight-pad','Starlight Pad','Sleep','star','pad',{root:220,slow:0.04},'High, airy, far away'),
   N('gentle-fan','Gentle Fan','Sleep','wind','noise',{kind:'white',filter:'bandpass',freq:420,q:0.4},'Bedroom fan, steady'),
@@ -94,21 +94,21 @@ const SOUNDS = [
   N('waterfall','Waterfall','Nature','waves','noise',{kind:'white',filter:'lowpass',freq:2400},'Big soft roar'),
   N('thunderstorm','Thunderstorm','Nature','drop','rain',{freq:1100,thunder:1},'Rain with distant thunder'),
   N('beach-waves','Beach Waves','Nature','waves','noise',{kind:'pink',filter:'lowpass',freq:900,lfo:0.11,lfoDepth:0.5},'Waves on sand'),
-  N('mountain-wind','Mountain Wind','Nature','wind','noise',{kind:'pink',filter:'bandpass',freq:650,q:0.8,lfo:0.06,lfoDepth:0.5},'High open air'),
-  N('leaves','Leaves','Nature','leaf','noise',{kind:'white',filter:'highpass',freq:2500,lfo:0.13,lfoDepth:0.45},'Wind in trees'),
-  N('campfire','Campfire','Nature','flame','crackle',{freq:700},'Outdoor fire, night air'),
+  N('mountain-wind','Mountain Wind','Nature','wind','wind',{freq:720,whistle:1},'High open air, soft whistle'),
+  N('leaves','Leaves','Nature','leaf','wind',{freq:2600,leaves:1},'Wind moving through trees'),
+  N('campfire','Campfire','Nature','flame','fire',{freq:560,outdoor:1},'Outdoor fire, night air, big crackles'),
   N('rainforest','Rainforest','Nature','leaf','chirp',{base:2100,rate:0.4,noise:0.3},'Rain + distant calls'),
   // Music
-  N('soft-piano','Soft Piano','Music','music','arp',{notes:[392,493.88,587.33,739.99],step:1.3,wave:'triangle',soft:1},'Slow piano-like notes'),
+  N('soft-piano','Soft Piano','Music','music','piano',{root:329.63},'Real felt-piano chords and melody'),
   N('dreamy-arp','Dreamy Arp','Music','sparkle','arp',{notes:[523.25,659.25,783.99,1046.5],step:0.7,wave:'sine'},'Floating high pattern'),
   N('chill-chords','Chill Chords','Music','music','pad',{root:196,slow:0.07},'Relaxed chord wash'),
-  N('ambient-pluck','Ambient Pluck','Music','music','arp',{notes:[220,277.18,329.63,440],step:1.1,wave:'triangle'},'Guitar-ish plucks'),
+  N('ambient-pluck','Acoustic Guitar','Music','music','guitar',{root:220},'Fingerpicked acoustic guitar'),
   N('music-box','Music Box','Music','star','arp',{notes:[1046.5,1318.5,1568,1318.5],step:0.95,wave:'sine',soft:1},'Tiny bell melody'),
   N('warm-synth','Warm Synth Pad','Music','heart','pad',{root:164.81,slow:0.06},'Analog warmth'),
   N('lofi-beat','Lo-Fi Beat','Music','music','beat',{bpm:82,energy:0.45,chords:1},'Dusty slow groove'),
   N('celestial-pad','Celestial Pad','Music','sparkle','pad',{root:261.63,slow:0.035},'Heavenly slow chords'),
   N('happy-plucks','Happy Plucks','Music','sun','arp',{notes:[523.25,587.33,659.25,783.99],step:0.55,wave:'triangle'},'Light and cheerful'),
-  N('night-jazz','Night Jazz','Music','moon','arp',{notes:[233.08,293.66,349.23,440],step:1.8,wave:'triangle',soft:1},'Late-night chord tones'),
+  N('night-jazz','Warm Trumpet','Music','moon','trumpet',{root:233.08},'Soft late-night trumpet phrases'),
 ];
 const byId = Object.fromEntries(SOUNDS.map(s => [s.id, s]));
 const CATS = ['All','Calm','Focus','Sleep','Energy','Nature','Music'];
@@ -133,7 +133,7 @@ const PRESETS = [
 ];
 
 /* ---------- Audio engine ---------- */
-let ctx = null, master = null, noiseBuffers = {};
+let ctx = null, master = null, reverbSend = null, noiseBuffers = {};
 let mediaEl = null;
 function ensureCtx(){
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}
@@ -143,6 +143,17 @@ function ensureCtx(){
   comp.threshold.value = -18; comp.ratio.value = 6;
   master = ctx.createGain(); master.gain.value = 1;
   master.connect(comp); comp.connect(ctx.destination);
+  // Generated room reverb: makes piano/guitar/trumpet/nature feel real.
+  const irLen = Math.floor(ctx.sampleRate * 2.4);
+  const ir = ctx.createBuffer(2, irLen, ctx.sampleRate);
+  for (let ch = 0; ch < 2; ch++){
+    const d = ir.getChannelData(ch);
+    for (let i = 0; i < irLen; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/irLen, 2.6);
+  }
+  const verb = ctx.createConvolver(); verb.buffer = ir;
+  const wet = ctx.createGain(); wet.gain.value = 0.22;
+  reverbSend = ctx.createGain(); reverbSend.gain.value = 1;
+  reverbSend.connect(verb); verb.connect(wet); wet.connect(comp);
   const len = ctx.sampleRate * 4;
   const white = ctx.createBuffer(1, len, ctx.sampleRate);
   const wd = white.getChannelData(0);
@@ -189,6 +200,7 @@ class Layer {
     this.sound = sound; this.volume = volume;
     this.gain = ctx.createGain(); this.gain.gain.value = 0;
     this.gain.connect(master);
+    if (reverbSend) this.gain.connect(reverbSend);
     this.nodes = []; this.timers = []; this.stopped = false;
     this.build();
     this.gain.gain.linearRampToValueAtTime(volume * 0.9, ctx.currentTime + 1.2);
@@ -211,14 +223,19 @@ class Layer {
   }
   build(){
     const p = this.sound.params, type = this.sound.type;
-    if (type === 'noise' || type === 'rain' || type === 'crackle'){
+    if (type === 'rain') this.rain(p);
+    if (type === 'fire') this.fire(p);
+    if (type === 'wind') this.wind(p);
+    if (type === 'piano') this.piano(p);
+    if (type === 'guitar') this.guitar(p);
+    if (type === 'trumpet') this.trumpet(p);
+    if (type === 'noise' || type === 'crackle'){
       const kind = type === 'rain' ? 'white' : (p.kind || 'pink');
       const src = this.noiseSource(kind);
       const f = this.filter(p.filter || 'lowpass', p.freq || 900, p.q || 0.7);
       const g = ctx.createGain(); g.gain.value = type === 'crackle' ? 0.35 : 1;
       src.connect(f); f.connect(g); g.connect(this.gain); src.start();
       if (p.lfo) this.lfo(p.lfo, (p.lfoDepth||0.4) * 0.6, g.gain, 1), g.gain.value = 1 - (p.lfoDepth||0.4)*0.3;
-      if (type === 'rain') this.droplets(p.thunder);
       if (type === 'crackle') this.crackles();
     }
     if (type === 'pad' || type === 'drone'){
@@ -264,23 +281,243 @@ class Layer {
         const f = this.filter('bandpass', 800, 0.4);
         const g = ctx.createGain(); g.gain.value = p.noise;
         src.connect(f); f.connect(g); g.connect(this.gain); src.start();
+        const leaves = this.noiseSource('white');
+        const lf = this.filter('highpass', 3200);
+        const lg = ctx.createGain(); lg.gain.value = p.noise * 0.35;
+        leaves.connect(lf); lf.connect(lg); lg.connect(this.gain); leaves.start();
+        this.lfo(0.11, p.noise * 0.22, lg.gain, lg.gain.value);
       }
-      const chirp = () => { if (this.stopped) return;
+      const syllable = (t0, f0, dur, amp, pan) => {
         const o = ctx.createOscillator(), g = ctx.createGain();
-        const t0 = ctx.currentTime, f0 = p.base * (0.85 + Math.random()*0.4);
         o.type = 'sine';
+        const bend = 1.15 + Math.random() * 0.45;
         o.frequency.setValueAtTime(f0, t0);
-        o.frequency.exponentialRampToValueAtTime(f0 * (1.2 + Math.random()*0.3), t0 + 0.12);
-        o.frequency.exponentialRampToValueAtTime(f0 * 0.95, t0 + 0.24);
+        o.frequency.exponentialRampToValueAtTime(f0 * bend, t0 + dur * 0.45);
+        o.frequency.exponentialRampToValueAtTime(f0 * (0.9 + Math.random()*0.15), t0 + dur);
         g.gain.setValueAtTime(0, t0);
-        g.gain.linearRampToValueAtTime(0.07, t0 + 0.04);
-        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.3);
-        o.connect(g); g.connect(this.gain); o.start(t0); o.stop(t0 + 0.35);
-        this.timers.push(setTimeout(chirp, 600 + Math.random() * 2600 / (p.rate || 0.4)));
+        g.gain.linearRampToValueAtTime(amp, t0 + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        let out = g;
+        if (ctx.createStereoPanner){ const pn = ctx.createStereoPanner(); pn.pan.value = pan; g.connect(pn); out = pn; }
+        o.connect(g); out.connect(this.gain); o.start(t0); o.stop(t0 + dur + 0.05);
       };
-      chirp();
+      const phrase = () => { if (this.stopped) return;
+        const f0 = p.base * (0.8 + Math.random() * 0.55);
+        const pan = Math.random() * 1.4 - 0.7;
+        const n = 2 + Math.floor(Math.random() * 4);
+        let at = ctx.currentTime + 0.05;
+        for (let i = 0; i < n; i++){
+          const dur = 0.09 + Math.random() * 0.16;
+          syllable(at, f0 * (1 + (Math.random()-0.5)*0.12), dur, 0.045 + Math.random()*0.04, pan);
+          at += dur + 0.05 + Math.random() * 0.12;
+        }
+        this.timers.push(setTimeout(phrase, 700 + Math.random() * 3200 / (p.rate || 0.4)));
+      };
+      phrase();
     }
     if (type === 'beat') this.beat(p);
+  }
+
+  /* --- Realistic custom sounds --- */
+  noiseLayer(kind, type, freq, q, gainVal){
+    const src = this.noiseSource(kind);
+    const f = this.filter(type, freq, q);
+    const g = ctx.createGain(); g.gain.value = gainVal;
+    src.connect(f); f.connect(g); g.connect(this.gain); src.start();
+    return {src, f, g};
+  }
+  tick(freq, q, amp, dur, pan){
+    const src = ctx.createBufferSource(); src.buffer = noiseBuffers.white;
+    const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+    const g = ctx.createGain(); const t0 = ctx.currentTime;
+    g.gain.setValueAtTime(amp, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    let out = g;
+    if (ctx.createStereoPanner && pan != null){
+      const pn = ctx.createStereoPanner(); pn.pan.value = pan; g.connect(pn); out = pn;
+    }
+    src.connect(f); f.connect(g); out.connect(this.gain);
+    src.start(t0, Math.random() * 3); src.stop(t0 + dur + 0.05);
+  }
+  rain(p){
+    const base = p.freq || 1100;
+    this.noiseLayer('pink', 'lowpass', base, 0.5, 0.85);              // body of the rain
+    const patter = this.noiseLayer('white', 'bandpass', 2600, 0.35, 0.20); // high patter
+    this.lfo(0.07, 0.07, patter.g.gain, 0.20);
+    const drop = () => { if (this.stopped) return;
+      this.tick(2200 + Math.random() * 3200, 6, 0.012 + Math.random() * 0.03,
+                0.03 + Math.random() * 0.05, Math.random() * 1.6 - 0.8);
+      this.timers.push(setTimeout(drop, 25 + Math.random() * 160));
+    };
+    drop();
+    if (p.thunder) this.droplets(true);
+  }
+  fire(p){
+    const rumble = this.noiseLayer('brown', 'lowpass', p.freq || 460, 0.6, 0.75);
+    const hiss = this.noiseLayer('pink', 'bandpass', 1100, 0.4, 0.10);
+    const flicker = () => { if (this.stopped) return;
+      const t0 = ctx.currentTime;
+      hiss.g.gain.linearRampToValueAtTime(0.05 + Math.random() * 0.11, t0 + 0.25);
+      rumble.g.gain.linearRampToValueAtTime(0.6 + Math.random() * 0.3, t0 + 0.4);
+      this.timers.push(setTimeout(flicker, 220 + Math.random() * 500));
+    };
+    flicker();
+    const pop = () => { if (this.stopped) return;
+      const big = Math.random() < (p.outdoor ? 0.22 : 0.14);
+      const n = big ? 3 + Math.floor(Math.random() * 5) : 1;
+      for (let i = 0; i < n; i++){
+        setTimeout(() => { if (!this.stopped)
+          this.tick(700 + Math.random() * 2600, 1.6, (big ? 0.30 : 0.13) * (0.5 + Math.random()),
+                    0.03 + Math.random() * 0.09, Math.random() * 1.2 - 0.6);
+        }, i * (25 + Math.random() * 70));
+      }
+      if (Math.random() < 0.10)  // low wood thump
+        this.tick(180 + Math.random() * 160, 1.2, 0.22, 0.16, 0);
+      this.timers.push(setTimeout(pop, 45 + Math.random() * (p.outdoor ? 420 : 560)));
+    };
+    pop();
+  }
+  wind(p){
+    const base = p.freq || 520;
+    if (p.leaves){
+      const l = this.noiseLayer('white', 'highpass', 2400, 0.5, 0.30);
+      this.lfo(0.09, 0.17, l.g.gain, 0.30);
+      this.lfo(0.23, 0.08, l.g.gain, 0.30);
+      return;
+    }
+    const body = this.noiseLayer('pink', 'bandpass', base, 0.55, 0.85);
+    this.lfo(0.045, base * 0.55, body.f.frequency, base);   // sweeping gusts
+    this.lfo(0.06, 0.34, body.g.gain, 0.85);
+    this.lfo(0.17, 0.13, body.g.gain, 0.85);
+    if (p.whistle){
+      const w = this.noiseLayer('pink', 'bandpass', 1150, 14, 0.045);
+      this.lfo(0.08, 420, w.f.frequency, 1150);
+      this.lfo(0.05, 0.03, w.g.gain, 0.045);
+    }
+  }
+  pianoNote(freq, amp, delay = 0){
+    const t0 = ctx.currentTime + delay;
+    const out = ctx.createGain(); out.gain.value = 1;
+    const body = ctx.createBiquadFilter(); body.type = 'lowpass'; body.frequency.value = 3800;
+    out.connect(body); body.connect(this.gain);
+    const B = 0.00045;  // string inharmonicity: what makes it sound like piano
+    for (let n = 1; n <= 7; n++){
+      const f = freq * n * Math.sqrt(1 + B * n * n);
+      if (f > 12000) break;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      const a = amp / Math.pow(n, 1.55);
+      const dec = Math.max(0.5, 4.6 / n);
+      g.gain.setValueAtTime(0, t0);
+      g.gain.linearRampToValueAtTime(a, t0 + 0.004);
+      g.gain.exponentialRampToValueAtTime(a * 0.32, t0 + 0.28);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dec);
+      o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + dec + 0.1);
+    }
+    // hammer/felt transient
+    const src = ctx.createBufferSource(); src.buffer = noiseBuffers.white;
+    const hf = ctx.createBiquadFilter(); hf.type = 'lowpass'; hf.frequency.value = 1600;
+    const hg = ctx.createGain();
+    hg.gain.setValueAtTime(amp * 0.20, t0);
+    hg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.05);
+    src.connect(hf); hf.connect(hg); hg.connect(out);
+    src.start(t0, Math.random() * 2); src.stop(t0 + 0.08);
+  }
+  piano(p){
+    const root = p.root || 329.63, slow = p.slow || 1;
+    // Am – F – C – G, gentle arpeggio with human timing
+    const chords = [[1,1.189,1.498],[0.891,1.122,1.335],[1.335,1.682,2],[0.749,0.944,1.122]];
+    let bar = 0;
+    const playBar = () => { if (this.stopped) return;
+      const ch = chords[bar % chords.length]; bar++;
+      const beat = 1.15 * slow;
+      this.pianoNote(root * ch[0] / 2, 0.20);                              // bass
+      ch.forEach((r, i) => this.pianoNote(root * r, 0.115,
+        beat * (i + 1) + (Math.random() - 0.5) * 0.05));                   // arpeggio
+      if (Math.random() < 0.65)
+        this.pianoNote(root * ch[2] * 2, 0.085, beat * 4 + (Math.random() - 0.5) * 0.06); // melody sparkle
+      this.timers.push(setTimeout(playBar, beat * 5 * 1000));
+    };
+    playBar();
+  }
+  guitarNote(freq, amp, delay = 0){
+    // Karplus-Strong plucked string, rendered into a buffer.
+    const sr = ctx.sampleRate, dur = 2.6, len = Math.floor(sr * dur);
+    const buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+    const N = Math.max(2, Math.round(sr / freq));
+    for (let i = 0; i < N; i++) d[i] = Math.random() * 2 - 1;
+    const damp = freq < 220 ? 0.9965 : 0.9945;
+    for (let i = N; i < len; i++)
+      d[i] = damp * 0.5 * (d[i - N] + d[i - N + 1 < len ? i - N + 1 : i - N]);
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 3400;
+    const g = ctx.createGain(); g.gain.value = amp;
+    src.connect(f); f.connect(g); g.connect(this.gain);
+    src.start(ctx.currentTime + delay);
+  }
+  guitar(p){
+    const root = p.root || 220;
+    const chords = [[1,1.189,1.498,2],[0.891,1.122,1.335,1.782],[1.335,1.682,2,2.67],[0.749,0.944,1.122,1.498]];
+    const pattern = [0, 2, 1, 3, 2, 1, 2, 3];
+    let bar = 0;
+    const playBar = () => { if (this.stopped) return;
+      const ch = chords[bar % chords.length]; bar++;
+      const step = 0.46;
+      pattern.forEach((idx, i) => {
+        const f = root * ch[idx] * (idx === 0 ? 0.5 : 1);
+        this.guitarNote(f, idx === 0 ? 0.42 : 0.30 - idx * 0.03,
+          i * step + (Math.random() - 0.5) * 0.018);
+      });
+      this.timers.push(setTimeout(playBar, step * pattern.length * 1000 + 240));
+    };
+    playBar();
+  }
+  trumpetNote(freq, amp, dur, delay = 0){
+    const t0 = ctx.currentTime + delay;
+    const out = ctx.createGain(); out.gain.value = 0;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.8;
+    lp.frequency.setValueAtTime(freq * 2.2, t0);
+    lp.frequency.linearRampToValueAtTime(freq * 5.5, t0 + 0.22);   // brass opens up
+    lp.frequency.linearRampToValueAtTime(freq * 3.4, t0 + dur);
+    const f1 = ctx.createBiquadFilter(); f1.type = 'peaking'; f1.frequency.value = 1250; f1.Q.value = 1.1; f1.gain.value = 5;
+    const f2 = ctx.createBiquadFilter(); f2.type = 'peaking'; f2.frequency.value = 2500; f2.Q.value = 1.4; f2.gain.value = 3;
+    lp.connect(f1); f1.connect(f2); f2.connect(out); out.connect(this.gain);
+    const saw = ctx.createOscillator(); saw.type = 'sawtooth'; saw.frequency.value = freq;
+    const vib = ctx.createOscillator(); vib.frequency.value = 5.4;
+    const vibG = ctx.createGain();
+    vibG.gain.setValueAtTime(0, t0);
+    vibG.gain.linearRampToValueAtTime(freq * 0.007, t0 + Math.min(0.7, dur * 0.6));
+    vib.connect(vibG); vibG.connect(saw.frequency);
+    saw.connect(lp);
+    // breath noise
+    const src = ctx.createBufferSource(); src.buffer = noiseBuffers.pink; src.loop = true;
+    const bf = ctx.createBiquadFilter(); bf.type = 'bandpass'; bf.frequency.value = 1800; bf.Q.value = 0.6;
+    const bg = ctx.createGain(); bg.gain.value = amp * 0.10;
+    src.connect(bf); bf.connect(bg); bg.connect(out);
+    out.gain.linearRampToValueAtTime(amp, t0 + 0.14);
+    out.gain.setValueAtTime(amp, t0 + Math.max(0.14, dur - 0.28));
+    out.gain.linearRampToValueAtTime(0, t0 + dur);
+    saw.start(t0); saw.stop(t0 + dur + 0.1);
+    vib.start(t0); vib.stop(t0 + dur + 0.1);
+    src.start(t0); src.stop(t0 + dur + 0.1);
+  }
+  trumpet(p){
+    const root = p.root || 233.08;
+    const scale = [1, 1.122, 1.26, 1.498, 1.682, 2, 1.682, 1.498];
+    let i = 0;
+    const phrase = () => { if (this.stopped) return;
+      const notes = 3 + Math.floor(Math.random() * 3);
+      let at = 0;
+      for (let n = 0; n < notes; n++){
+        const dur = 0.9 + Math.random() * 1.1;
+        this.trumpetNote(root * scale[i % scale.length], 0.16, dur, at);
+        i += [1, 1, 2, -1][Math.floor(Math.random() * 4)];
+        if (i < 0) i = 2;
+        at += dur + 0.12;
+      }
+      this.timers.push(setTimeout(phrase, (at + 1.6 + Math.random() * 1.8) * 1000));
+    };
+    phrase();
   }
   droplets(thunder){
     const drop = () => { if (this.stopped) return;
