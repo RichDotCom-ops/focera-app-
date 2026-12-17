@@ -121,7 +121,7 @@ body.dark .primary-btn.big{background:var(--purple);color:#fff}
 .timer-wrap{position:relative;width:280px;height:280px;margin:8px auto 18px}
 .timer-ring{width:100%;height:100%;transform:rotate(-90deg)}
 .ring-bg{fill:none;stroke:var(--line);stroke-width:17}
-.ring-fg{fill:none;stroke:var(--purple);stroke-width:17;stroke-linecap:round;
+.ring-fg{fill:none;stroke-width:17;stroke-linecap:round;
   stroke-dasharray:779;stroke-dashoffset:779;transition:stroke-dashoffset .3s linear}
 .timer-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
 #timerText{font-size:62px;font-weight:800;letter-spacing:-.03em}
@@ -176,3 +176,43 @@ body.dark .splash-name{color:#f3f1ff}
 @keyframes splashText{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes splashOut{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){#splash{animation-delay:.35s}.splash-inner,.splash-logo,.splash-name,.splash-sub{animation:none}}
+
+/* Cute timer + tappable star */
+.ring-fg{stroke-width:18;filter:drop-shadow(0 6px 14px rgba(139,124,246,.45))}
+.ring-bg{stroke-width:18}
+.timer-wrap{background:radial-gradient(circle at 50% 42%,rgba(139,124,246,.16),transparent 68%);border-radius:50%}
+.cute-star{position:absolute;left:50%;top:7%;transform:translateX(-50%);z-index:3;
+  width:64px;height:64px;border:0;background:none;padding:0;cursor:pointer;
+  animation:starBob 3.2s ease-in-out infinite}
+.cute-star img{width:100%;height:100%;border-radius:20px;display:block;
+  box-shadow:0 12px 28px rgba(109,93,246,.38);pointer-events:none}
+.cute-star .orbit{position:absolute;inset:-13px;border:2px dashed rgba(139,124,246,.45);
+  border-radius:50%;transform:rotate(-16deg) scaleY(.55);animation:orbitSpin 7s linear infinite;pointer-events:none}
+.cute-star .orbit-dot{position:absolute;top:-5px;left:50%;width:9px;height:9px;border-radius:50%;
+  background:#e879f9;box-shadow:0 0 10px #e879f9}
+.timer-wrap.big .cute-star{width:82px;height:82px;top:6%}
+.timer-wrap.big .cute-star img{border-radius:26px}
+@keyframes starBob{0%,100%{transform:translateX(-50%) translateY(0) rotate(-4deg)}
+  50%{transform:translateX(-50%) translateY(-9px) rotate(5deg)}}
+@keyframes orbitSpin{from{transform:rotate(-16deg) scaleY(.55) rotate(0)}to{transform:rotate(-16deg) scaleY(.55) rotate(360deg)}}
+.cute-star.pop{animation:starPop .65s cubic-bezier(.2,1.6,.35,1)}
+@keyframes starPop{0%{transform:translateX(-50%) scale(1) rotate(0)}
+  35%{transform:translateX(-50%) scale(1.28) rotate(14deg)}
+  65%{transform:translateX(-50%) scale(.92) rotate(-9deg)}
+  100%{transform:translateX(-50%) scale(1) rotate(0)}}
+.sparkle{position:absolute;z-index:4;width:9px;height:9px;border-radius:3px;pointer-events:none;
+  animation:sparkleFly .8s ease-out forwards}
+@keyframes sparkleFly{from{opacity:1;transform:translate(0,0) rotate(0) scale(1)}
+  to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(160deg) scale(.3)}}
+.timer-center{padding-top:52px}
+#timerText,#timerTextFull{font-variant-numeric:tabular-nums}
+#timerPresets{background:transparent;gap:8px;padding:0}
+#timerPresets .chip{background:var(--card);border-radius:999px;box-shadow:var(--shadow);
+  min-height:48px;font-size:15px}
+#timerPresets .chip.active{background:linear-gradient(135deg,#7dd3fc,#8b7cf6 60%,#e879f9);color:#fff}
+#timerBtn{background:linear-gradient(135deg,#6d5df6,#a855f7);color:#fff;
+  box-shadow:0 14px 30px rgba(139,92,246,.35);border-radius:999px}
+#timerBtnFull{border-radius:999px;background:linear-gradient(135deg,#6d5df6,#a855f7);
+  box-shadow:0 14px 30px rgba(139,92,246,.35)}
+body.dark #timerBtn{background:linear-gradient(135deg,#8b7cf6,#c084fc)}
+@media (prefers-reduced-motion:reduce){.cute-star,.cute-star .orbit{animation:none}}

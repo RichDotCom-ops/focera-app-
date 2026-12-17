@@ -726,6 +726,26 @@ function init(){
     c.textContent = (Date.now() % 8000) < 4000 ? 'Breathe in…' : '…breathe out';
   }, 500);
   renderModes(); renderTimerPresets(); renderTimer(); refresh();
+  // Cute star: tap for a bounce, sparkles, and encouragement.
+  const cues = ['You got this, Hassan.','One small step at a time.','Breathe in… breathe out.','No pressure. Just begin.','Your brain is doing great.','Tap me again, I dare you.'];
+  let cueIdx = 0;
+  $$('.cute-star').forEach(star => star.onclick = () => {
+    star.classList.remove('pop'); void star.offsetWidth; star.classList.add('pop');
+    if (navigator.vibrate) navigator.vibrate(18);
+    const wrap = star.parentElement, colors = ['#7dd3fc','#8b7cf6','#e879f9','#fbbf24','#34d399'];
+    for (let i = 0; i < 12; i++){
+      const s = document.createElement('span'); s.className = 'sparkle';
+      const a = (i / 12) * Math.PI * 2, d = 56 + Math.random() * 44;
+      s.style.left = '50%'; s.style.top = '16%';
+      s.style.background = colors[i % colors.length];
+      s.style.setProperty('--dx', Math.cos(a) * d + 'px');
+      s.style.setProperty('--dy', Math.sin(a) * d + 'px');
+      wrap.appendChild(s); setTimeout(() => s.remove(), 850);
+    }
+    const cue = cues[cueIdx++ % cues.length];
+    const cueEl = $('#timerCue'); if (cueEl) cueEl.textContent = cue;
+    if (!$('#timerFull').classList.contains('hidden')) toast(cue);
+  });
   setTimeout(() => { const s = $('#splash'); if (s) s.remove(); }, 2300);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
