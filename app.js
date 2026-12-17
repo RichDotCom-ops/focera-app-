@@ -26,6 +26,7 @@ const ICON_PATHS = {
   leaf:'<path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 8-9 4-.8 8 0 8 0s-.5 5-2 8c-1.6 3.2-4 8-7 8z"/><path d="M4 21c4-6 8-10 12-12"/>',
   bird:'<path d="M4 15c4 0 6-2 7-5l4-3-1 4c2 0 4 1 5 3-2 0-3 .5-4 1.5C14 19 10 21 6 20l-2 2 1-4c-1-.5-1.5-1.5-1-3z"/><circle cx="14" cy="9" r=".8" fill="currentColor"/>',
   star:'<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/>',
+  share:'<path d="M12 3v13"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>',
   heart:'<path d="M19.8 5.1a5 5 0 0 0-7.1 0l-.7.7-.7-.7a5 5 0 1 0-7.1 7.1l7.8 7.8 7.8-7.8a5 5 0 0 0 0-7.1z"/>',
   trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
@@ -822,6 +823,69 @@ function refreshMini(){
   $('#miniPlayer').classList.toggle('hidden', !showMini);
   document.body.classList.toggle('has-mini', showMini);
 }
+/* ---------- Onboarding + share ---------- */
+function initOnboarding(){
+  $$('[data-ob-icon]').forEach(el => el.innerHTML = icon(el.dataset.obIcon));
+  const ob = $('#onboarding'), pages = $('#obPages'), dots = $$('#obDots span'), next = $('#obNext');
+  const done = () => { localStorage.setItem('focera-onboarded','1'); ob.classList.add('hidden'); };
+  $('#obSkip').onclick = done;
+  const pageIdx = () => Math.round(pages.scrollLeft / pages.clientWidth);
+  pages.onscroll = () => {
+    const i = pageIdx();
+    dots.forEach((d, j) => d.classList.toggle('active', j === i));
+    next.textContent = i >= 2 ? 'Get started' : 'Next';
+  };
+  next.onclick = () => {
+    const i = pageIdx();
+    if (i >= 2) return done();
+    pages.scrollTo({left: pages.clientWidth * (i + 1), behavior: 'smooth'});
+  };
+  if (!localStorage.getItem('focera-onboarded')) ob.classList.remove('hidden');
+}
+function mixLink(){
+  const ids = activeIds();
+  if (!ids.length) return null;
+  const name = encodeURIComponent(state.nowName || 'My Mix');
+  const parts = ids.map(id => id + '.' + Math.round(volOf(id) * 100)).join(',');
+  return location.origin + location.pathname + '#mix=' + name + ':' + parts;
+}
+async function shareMix(){
+  const url = mixLink();
+  if (!url) { toast('Play some sounds first, then share your mix'); return; }
+  const text = 'My Focera mix: ' + (state.nowName || 'My Mix');
+  try {
+    if (navigator.share) { await navigator.share({title: 'Focera', text, url}); return; }
+    throw new Error('no share');
+  } catch(e) {
+    if (e && e.name === 'AbortError') return;
+    try { await navigator.clipboard.writeText(url); toast('Mix link copied — send it to a friend'); }
+    catch(e2) { toast(url); }
+  }
+}
+function openSharedMix(){
+  const m = location.hash.match(/^#mix=([^:]+):(.+)$/);
+  if (!m) return;
+  const name = decodeURIComponent(m[1]);
+  const mix = m[2].split(',').map(part => {
+    const [id, v] = part.split('.');
+    return byId[id] ? [id, Math.min(1, Math.max(0.05, (+v || 70) / 100))] : null;
+  }).filter(Boolean);
+  if (!mix.length) return;
+  history.replaceState(null, '', location.pathname);
+  localStorage.setItem('focera-onboarded','1');
+  $('#onboarding').classList.add('hidden');
+  const sheet = document.createElement('div');
+  sheet.className = 'sheet-backdrop';
+  sheet.innerHTML = `<div class="sheet" role="dialog" aria-label="Shared mix">
+    <div class="sheet-title">Someone shared a mix with you</div>
+    <p class="muted center"><b>${name.replace(/</g,'&lt;')}</b><br>${mix.map(x => byId[x[0]].name).join(' + ')}</p>
+    <button type="button" class="sheet-btn" id="sharedPlay">Play this mix</button>
+    <button type="button" class="sheet-btn cancel" id="sharedSkip">Not now</button>
+  </div>`;
+  document.body.appendChild(sheet);
+  sheet.querySelector('#sharedPlay').onclick = () => { sheet.remove(); playMix(mix, name); showView('player'); };
+  sheet.querySelector('#sharedSkip').onclick = () => sheet.remove();
+}
 /* ---------- Sleep timer ---------- */
 let sleepTimer = null;
 function openSleepTimer(){
@@ -993,6 +1057,11 @@ function init(){
     c.textContent = (Date.now() % 8000) < 4000 ? 'Breathe in…' : '…breathe out';
   }, 500);
   renderModes(); renderTimerPresets(); renderTimer(); refresh();
+  initOnboarding(); openSharedMix();
+  $('#shareMix').innerHTML = icon('share') + '<span>Share my mix</span>';
+  $('#shareMix').onclick = shareMix;
+  $('#nowShare').innerHTML = icon('share') + '<span>Share</span>';
+  $('#nowShare').onclick = shareMix;
   // Cute star: tap for a bounce, sparkles, and encouragement.
   const cues = ['You got this, Hassan.','One small step at a time.','Breathe in… breathe out.','No pressure. Just begin.','Your brain is doing great.','Tap me again, I dare you.'];
   let cueIdx = 0;

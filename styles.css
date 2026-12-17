@@ -228,3 +228,34 @@ body.dark #timerBtn{background:linear-gradient(135deg,#8b7cf6,#c084fc)}
   border-radius:16px;padding:16px;margin-top:10px;font-weight:700;font-size:16px;min-height:56px}
 .sheet-btn.danger{color:#e11d48}
 .sheet-btn.cancel{background:transparent;color:var(--muted)}
+
+/* Onboarding */
+.onboarding{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;
+  padding:calc(18px + env(safe-area-inset-top)) 24px calc(26px + env(safe-area-inset-bottom))}
+.ob-skip{align-self:flex-end;border:0;background:none;color:var(--muted);font-weight:700;
+  min-height:48px;padding:10px 4px}
+.ob-pages{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ob-pages::-webkit-scrollbar{display:none}
+.ob-page{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:0 8px}
+.ob-logo{width:148px;height:148px;border-radius:40px;box-shadow:0 26px 60px rgba(109,93,246,.35);
+  animation:logoFloat 3s ease-in-out infinite;margin-bottom:30px}
+.ob-big-icon{width:118px;height:118px;border-radius:50%;background:var(--purple-soft);color:var(--purple);
+  display:grid;place-items:center;margin-bottom:30px;animation:starBob2 3.4s ease-in-out infinite}
+.ob-big-icon svg{width:56px;height:56px}
+@keyframes starBob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.ob-page h2{font-size:32px;font-weight:800;letter-spacing:-.03em;margin:0 0 12px}
+.ob-page p{color:var(--muted);font-size:17px;line-height:1.5;margin:0}
+.ob-note{margin-top:18px!important;color:var(--purple)!important;font-weight:700}
+.ob-dots{display:flex;gap:8px;justify-content:center;margin:18px 0}
+.ob-dots span{width:9px;height:9px;border-radius:50%;background:var(--line);transition:all .25s}
+.ob-dots span.active{width:28px;border-radius:99px;background:var(--purple)}
+.ob-btn{border-radius:999px;background:linear-gradient(135deg,#6d5df6,#a855f7);
+  box-shadow:0 14px 30px rgba(139,92,246,.35)}
+.share-btn{width:100%;border:0;background:var(--purple-soft);color:var(--ink);border-radius:16px;
+  padding:16px;margin-top:12px;font-weight:700;font-size:16px;min-height:56px;
+  display:flex;align-items:center;justify-content:center;gap:9px}
+.share-btn svg{width:20px;height:20px}
+.player-actions{display:flex;gap:10px;justify-content:center}
+.player-actions .save-pill{margin:24px 0 0}
+@media (prefers-reduced-motion:reduce){.ob-logo,.ob-big-icon{animation:none}}
