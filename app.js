@@ -822,6 +822,36 @@ function refreshMini(){
   $('#miniPlayer').classList.toggle('hidden', !showMini);
   document.body.classList.toggle('has-mini', showMini);
 }
+/* ---------- Sleep timer ---------- */
+let sleepTimer = null;
+function openSleepTimer(){
+  const old = $('#sleepSheet'); if (old) old.remove();
+  const sheet = document.createElement('div');
+  sheet.id = 'sleepSheet'; sheet.className = 'sheet-backdrop';
+  sheet.innerHTML = `<div class="sheet" role="dialog" aria-label="Sleep timer">
+    <div class="sheet-title">Sleep timer</div>
+    <p class="muted center">Sound fades out gently, then stops.</p>
+    ${[15,30,45,60].map(m => `<button type="button" class="sheet-btn" data-sleep="${m}">${m} minutes</button>`).join('')}
+    ${sleepTimer ? '<button type="button" class="sheet-btn danger" data-sleep="0">Turn off sleep timer</button>' : ''}
+    <button type="button" class="sheet-btn cancel" data-sleep="-1">Cancel</button>
+  </div>`;
+  document.body.appendChild(sheet);
+  sheet.onclick = e => {
+    const b = e.target.closest('[data-sleep]');
+    if (!b && e.target !== sheet) return;
+    sheet.remove();
+    if (!b) return;
+    const mins = +b.dataset.sleep;
+    if (mins < 0) return;
+    clearTimeout(sleepTimer); sleepTimer = null;
+    if (mins === 0) { toast('Sleep timer off'); return; }
+    toast('Sleep timer: ' + mins + ' minutes');
+    sleepTimer = setTimeout(() => {
+      if (master) master.gain.linearRampToValueAtTime(0, ctx.currentTime + 20);
+      setTimeout(() => { stopAll(); if (master) master.gain.value = 1; sleepTimer = null; }, 20500);
+    }, mins * 60000);
+  };
+}
 /* ---------- Timer ---------- */
 const timer = { total: 25*60, left: 25*60, endAt: null, tick: null, running: false };
 function fmt(s){ s = Math.max(0, Math.ceil(s)); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
@@ -947,7 +977,7 @@ function init(){
     renderMixes(); toast('Saved “' + name + '”');
   };
   $('#nowAdjust').onclick = () => showView('mixes');
-  $('#nowTimer').onclick = () => showView('timer');
+  $('#nowTimer').onclick = openSleepTimer;
   $('#timerBtn').onclick = () => { const was = timer.running; toggleTimer(); if (!was && timer.running) openTimerFull(); };
   $('#timerExit').innerHTML = icon('close');
   $('#timerExit').onclick = closeTimerFull;

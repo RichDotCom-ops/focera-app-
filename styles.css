@@ -216,3 +216,15 @@ body.dark .splash-name{color:#f3f1ff}
   box-shadow:0 14px 30px rgba(139,92,246,.35)}
 body.dark #timerBtn{background:linear-gradient(135deg,#8b7cf6,#c084fc)}
 @media (prefers-reduced-motion:reduce){.cute-star,.cute-star .orbit{animation:none}}
+
+/* iOS action sheet */
+.sheet-backdrop{position:fixed;inset:0;z-index:80;background:rgba(10,8,30,.38);
+  display:flex;align-items:flex-end;justify-content:center;padding:14px}
+.sheet{width:min(480px,100%);background:var(--card);border-radius:26px;padding:20px 16px 14px;
+  box-shadow:0 24px 60px rgba(0,0,0,.25);animation:sheetUp .28s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes sheetUp{from{transform:translateY(36px);opacity:0}to{transform:none;opacity:1}}
+.sheet-title{font-size:20px;font-weight:800;text-align:center}
+.sheet-btn{width:100%;border:0;background:var(--purple-soft);color:var(--ink);
+  border-radius:16px;padding:16px;margin-top:10px;font-weight:700;font-size:16px;min-height:56px}
+.sheet-btn.danger{color:#e11d48}
+.sheet-btn.cancel{background:transparent;color:var(--muted)}
