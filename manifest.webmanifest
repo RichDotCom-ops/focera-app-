@@ -1,0 +1,18 @@
+{
+  "background_color": "#f8f8fc",
+  "description": "The calm-down button for a loud ADHD brain. Calm down, focus, get moving, sleep.",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "name": "Focera \u2014 ADHD Focus Sounds",
+  "scope": ".",
+  "short_name": "Focera",
+  "start_url": ".",
+  "theme_color": "#6d5df6"
+}
