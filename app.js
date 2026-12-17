@@ -30,6 +30,9 @@ const ICON_PATHS = {
   trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
   dumbbell:'<path d="M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10"/>',
+  check:'<path d="m5 13 4 4L19 7"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  back:'<path d="m15 5-7 7 7 7"/>',
   close:'<path d="M6 6l12 12M18 6L6 18"/>',
   expand:'<path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/>',
   sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/>'
@@ -388,7 +391,7 @@ const state = {
   paused: false,
   nowName: '',
   saved: JSON.parse(localStorage.getItem('focera-saved') || '[]'),
-  cat: 'All', query: '',
+  cat: 'All', query: '', view: 'home',
 };
 try { state.volumes = JSON.parse(localStorage.getItem('focera-volumes') || '{}'); } catch(e) {}
 const volOf = id => state.volumes[id] ?? 0.7;
@@ -451,29 +454,24 @@ const CAT_COLOR = {Calm:'#6d5df6', Focus:'#3b82c4', Sleep:'#6d5df6', Energy:'#d9
 
 function renderModes(){
   $('#modeGrid').innerHTML = MODES.map(m => `
-    <button class="mode-card" data-mode="${m.id}" style="background:${m.bg}">
+    <button type="button" class="mode-card" data-mode="${m.id}" style="background:${m.bg}">
       <span class="ic" style="color:${m.color}">${icon(m.icon)}</span>
-      <span><b>${m.name}</b><span>${m.sub}</span></span>
+      <span><b>${m.name}</b><span class="sub">${m.sub}</span></span>
       <span class="chev">${icon('chev')}</span>
     </button>`).join('');
   $$('#modeGrid [data-mode]').forEach(b => b.onclick = () => {
     const m = MODES.find(x => x.id === b.dataset.mode);
     playMix(m.mix, m.name);
-    toast(m.name + ' playing — tap Adjust mix to layer more sounds');
-    window.scrollTo({top: 0, behavior: 'smooth'});
+    showView('player');
   });
 }
 function soundRow(s){
   const on = state.layers.has(s.id);
-  return `<div class="row sound-row ${on ? 'active' : ''}" data-row="${s.id}">
+  return `<div class="row sound-row ${on ? 'active' : ''}" data-row="${s.id}" role="button" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${s.name}">
     <span class="ic" style="background:${CAT_BG[s.cat]};color:${CAT_COLOR[s.cat]}">${icon(s.icon)}</span>
-    <span><b>${s.name}</b><span>${s.cat} · ${s.desc}</span></span>
+    <span><b>${s.name}</b><span class="desc">${s.desc}</span></span>
     <span class="spacer"></span>
-    <button class="row-play ${on ? '' : 'off'}" data-toggle="${s.id}" aria-label="${on ? 'Stop' : 'Play'} ${s.name}">${icon(on ? 'pause' : 'play')}</button>
-    <span class="vol-row">
-      <input type="range" min="0" max="100" value="${Math.round(volOf(s.id)*100)}" data-vol="${s.id}" aria-label="${s.name} volume">
-      <span class="vol-pct" data-volpct="${s.id}">${Math.round(volOf(s.id)*100)}%</span>
-    </span>
+    <span class="check">${icon(on ? 'check' : 'plus')}</span>
   </div>`;
 }
 function renderSounds(){
@@ -485,7 +483,7 @@ function renderSounds(){
     (s.name + ' ' + s.cat + ' ' + s.desc).toLowerCase().includes(state.query));
   $('#soundList').innerHTML = list.length ? list.map(soundRow).join('')
     : '<div class="empty">No sounds match. Try “rain” or “workout”.</div>';
-  bindSoundRows($('#soundList'));
+  $$('#soundList [data-row]').forEach(r => r.onclick = () => toggleSound(r.dataset.row));
 }
 function bindSoundRows(root){
   root.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => toggleSound(b.dataset.toggle));
@@ -495,9 +493,9 @@ function mixRow([id, v], savedIdx){
   const s = byId[id]; if (!s) return '';
   return `<div class="row sound-row active mix-row">
     <span class="ic" style="background:${CAT_BG[s.cat]};color:${CAT_COLOR[s.cat]}">${icon(s.icon)}</span>
-    <span><b>${s.name}</b><span>${s.cat}</span></span>
+    <span><b>${s.name}</b><span class="desc">${s.cat}</span></span>
     <span class="spacer"></span>
-    <button class="row-play" data-toggle="${id}" aria-label="Stop ${s.name}">${icon('pause')}</button>
+    <button type="button" class="row-play" data-toggle="${id}" aria-label="Stop ${s.name}">${icon('pause')}</button>
     <span class="vol-row">
       <input type="range" min="0" max="100" value="${Math.round(v*100)}" data-vol="${id}" aria-label="${s.name} volume">
       <span class="vol-pct" data-volpct="${id}">${Math.round(v*100)}%</span>
@@ -513,14 +511,14 @@ function renderMixes(){
   $('#savedMixes').innerHTML = state.saved.length ? state.saved.map((m, i) => `
     <div class="row">
       <span class="ic" style="background:var(--purple-soft);color:#6d5df6">${icon('heart')}</span>
-      <span><b>${escapeHtml(m.name)}</b><span>${m.mix.map(x => byId[x[0]]?.name).filter(Boolean).join(' + ')}</span></span>
+      <span><b>${escapeHtml(m.name)}</b><span class="desc">${m.mix.map(x => byId[x[0]]?.name).filter(Boolean).join(' + ')}</span></span>
       <span class="spacer"></span>
-      <button class="row-play" data-saved="${i}" aria-label="Play ${escapeHtml(m.name)}">${icon('play')}</button>
-      <button class="del-btn" data-del="${i}" aria-label="Delete ${escapeHtml(m.name)}">${icon('trash')}</button>
+      <button type="button" class="row-play" data-saved="${i}" aria-label="Play ${escapeHtml(m.name)}">${icon('play')}</button>
+      <button type="button" class="del-btn" data-del="${i}" aria-label="Delete ${escapeHtml(m.name)}">${icon('trash')}</button>
     </div>`).join('')
     : '<div class="empty">No saved mixes yet. Build one above and save it — it stays on this device.</div>';
   $$('#savedMixes [data-saved]').forEach(b => b.onclick = () => {
-    const m = state.saved[+b.dataset.saved]; playMix(m.mix, m.name); toast('Playing ' + m.name);
+    const m = state.saved[+b.dataset.saved]; playMix(m.mix, m.name); showView('player');
   });
   $$('#savedMixes [data-del]').forEach(b => b.onclick = () => {
     state.saved.splice(+b.dataset.del, 1);
@@ -530,24 +528,24 @@ function renderMixes(){
   $('#presetMixes').innerHTML = PRESETS.map((m, i) => `
     <div class="row">
       <span class="ic" style="background:var(--blue-soft);color:#3b82c4">${icon('sparkle')}</span>
-      <span><b>${m.name}</b><span>${m.desc}</span></span>
+      <span><b>${m.name}</b><span class="desc">${m.desc}</span></span>
       <span class="spacer"></span>
       <button class="row-play off" data-preset="${i}" aria-label="Play ${m.name}">${icon('play')}</button>
     </div>`).join('');
   $$('#presetMixes [data-preset]').forEach(b => b.onclick = () => {
-    const m = PRESETS[+b.dataset.preset]; playMix(m.mix, m.name); toast('Playing ' + m.name);
+    const m = PRESETS[+b.dataset.preset]; playMix(m.mix, m.name); showView('player');
   });
   const cont = [...state.saved.slice(0,2).map(m => ({name:m.name, mix:m.mix})),
                 {name:'Study Flow', mix:PRESETS[0].mix}];
   $('#continueList').innerHTML = cont.map((m, i) => `
     <div class="row">
       <span class="ic" style="background:var(--purple-soft);color:#6d5df6">${icon('music')}</span>
-      <span><b>${escapeHtml(m.name)}</b><span>${m.mix.map(x => byId[x[0]]?.name).filter(Boolean).join(' + ')}</span></span>
+      <span><b>${escapeHtml(m.name)}</b><span class="desc">${m.mix.map(x => byId[x[0]]?.name).filter(Boolean).join(' + ')}</span></span>
       <span class="spacer"></span>
-      <button class="row-play" data-cont="${i}" aria-label="Play ${escapeHtml(m.name)}">${icon('play')}</button>
+      <button type="button" class="row-play" data-cont="${i}" aria-label="Play ${escapeHtml(m.name)}">${icon('play')}</button>
     </div>`).join('');
   $$('#continueList [data-cont]').forEach(b => b.onclick = () => {
-    const m = cont[+b.dataset.cont]; playMix(m.mix, m.name); toast('Playing ' + m.name);
+    const m = cont[+b.dataset.cont]; playMix(m.mix, m.name); showView('player');
   });
 }
 function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -555,8 +553,7 @@ function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;',
 function refresh(){
   renderSounds(); renderMixes();
   const ids = activeIds(), playing = ids.length && !state.paused;
-  $('#nowCard').classList.toggle('hidden', !ids.length);
-  $('#miniPlayer').classList.toggle('hidden', !ids.length);
+  $('#miniPlayer').classList.toggle('hidden', !ids.length || state.view === 'player');
   if (ids.length){
     const names = ids.map(id => byId[id].name).join(' + ');
     $('#nowTitle').textContent = state.nowName || 'Your mix';
@@ -579,6 +576,10 @@ function refresh(){
   }
 }
 
+function refreshMini(){
+  const ids = activeIds();
+  $('#miniPlayer').classList.toggle('hidden', !ids.length || state.view === 'player');
+}
 /* ---------- Timer ---------- */
 const timer = { total: 25*60, left: 25*60, endAt: null, tick: null, running: false };
 function fmt(s){ s = Math.max(0, Math.ceil(s)); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
@@ -657,14 +658,16 @@ function closeTimerFull(){
 }
 /* ---------- Shell / wiring ---------- */
 function showView(name){
+  state.view = name;
   $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
   $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === name));
   window.scrollTo({top: 0});
+  refreshMini();
 }
 function init(){
   const h = new Date().getHours();
-  $('#greeting').textContent = (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + ', Hassan';
-  const tabs = [['home','Home'],['music','Sounds'],['layers','Mixes'],['clock','Timer']];
+  $('#greeting').innerHTML = (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + ',<br>Hassan';
+  const tabs = [['home','Home'],['music','Sounds'],['layers','Mix'],['clock','Timer']];
   $$('.tab').forEach((t, i) => { t.innerHTML = icon(tabs[i][0]) + '<span>' + tabs[i][1] + '</span>'; t.onclick = () => showView(t.dataset.view); });
   const dark = localStorage.getItem('focera-theme') === 'dark' ||
     (!localStorage.getItem('focera-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
@@ -689,6 +692,18 @@ function init(){
   $('#nowPlayPause').onclick = togglePauseAll;
   $('#miniPlayPause').onclick = togglePauseAll;
   $('#miniStop').onclick = stopAll;
+  $('#playerBack').innerHTML = icon('back');
+  $('#playerBack').onclick = () => showView('home');
+  $('#playerStop').onclick = () => { stopAll(); showView('home'); };
+  $('#nowSave').innerHTML = icon('heart') + '<span>Save</span>';
+  $('#nowSave').onclick = () => {
+    const ids = activeIds(); if (!ids.length) return;
+    const name = state.nowName || 'My Mix';
+    if (state.saved.some(m => m.name === name)) { toast('Already in your saved mixes'); return; }
+    state.saved.unshift({name, mix: ids.map(id => [id, volOf(id)])});
+    localStorage.setItem('focera-saved', JSON.stringify(state.saved));
+    renderMixes(); toast('Saved “' + name + '”');
+  };
   $('#nowAdjust').onclick = () => showView('mixes');
   $('#nowTimer').onclick = () => showView('timer');
   $('#timerBtn').onclick = () => { const was = timer.running; toggleTimer(); if (!was && timer.running) openTimerFull(); };
@@ -706,8 +721,7 @@ function init(){
     c.textContent = (Date.now() % 8000) < 4000 ? 'Breathe in…' : '…breathe out';
   }, 500);
   renderModes(); renderTimerPresets(); renderTimer(); refresh();
-  setTimeout(() => { const s = $('#splash'); if (s) s.remove(); }, 2800);
-  document.addEventListener('pointerdown', () => { if (state.layers.size) unlockAudio(); }, {passive:true});
+  setTimeout(() => { const s = $('#splash'); if (s) s.remove(); }, 2300);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 document.addEventListener('DOMContentLoaded', init);
