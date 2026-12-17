@@ -16,6 +16,13 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div id="splash" aria-hidden="true">
+  <div class="splash-inner">
+    <img src="icons/icon.svg" alt="" class="splash-logo">
+    <div class="splash-name">Focera</div>
+    <div class="splash-sub">Music that moves with your mind</div>
+  </div>
+</div>
 <div id="app">
   <header class="topbar">
     <div class="brand">
@@ -58,6 +65,7 @@
         </div>
       </div>
 
+      <p class="sound-hint" id="soundHint">Tap a mode and sound starts. If you hear nothing, turn your iPhone silent switch off and volume up.</p>
       <h3 class="section-title">Continue</h3>
       <div id="continueList" class="list"></div>
       <p class="foot-note">No streaks. No scores. Nothing to fall behind on.</p>
@@ -112,6 +120,25 @@
       <p class="foot-note">No streaks. No pressure. Just begin.</p>
     </section>
   </main>
+
+  <div id="timerFull" class="timer-full hidden" role="dialog" aria-label="Focus timer full screen">
+    <button id="timerExit" class="icon-btn timer-exit" aria-label="Exit full screen"></button>
+    <div class="timer-full-task" id="timerFullTask">Focus</div>
+    <div class="timer-wrap big">
+      <svg viewBox="0 0 280 280" class="timer-ring">
+        <circle cx="140" cy="140" r="124" class="ring-bg"/>
+        <circle cx="140" cy="140" r="124" class="ring-fg" id="ringFgFull"/>
+      </svg>
+      <div class="timer-center">
+        <div id="timerTextFull">25:00</div>
+        <div class="muted">One small step at a time</div>
+      </div>
+    </div>
+    <div class="timer-full-controls">
+      <button id="timerBtnFull" class="primary-btn">Pause</button>
+      <button id="timerResetFull" class="ghost-btn">Reset</button>
+    </div>
+  </div>
 
   <div id="miniPlayer" class="mini hidden">
     <img src="icons/icon.svg" alt="" class="mini-logo">

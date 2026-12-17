@@ -30,6 +30,8 @@ const ICON_PATHS = {
   trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
   dumbbell:'<path d="M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10"/>',
+  close:'<path d="M6 6l12 12M18 6L6 18"/>',
+  expand:'<path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/>',
   sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/>'
 };
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] || ICON_PATHS.music}</svg>`;
@@ -129,12 +131,14 @@ const PRESETS = [
 
 /* ---------- Audio engine ---------- */
 let ctx = null, master = null, noiseBuffers = {};
+let mediaEl = null;
 function ensureCtx(){
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}
   if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return ctx; }
   ctx = new (window.AudioContext || window.webkitAudioContext)();
   const comp = ctx.createDynamicsCompressor();
   comp.threshold.value = -18; comp.ratio.value = 6;
-  master = ctx.createGain(); master.gain.value = 0.9;
+  master = ctx.createGain(); master.gain.value = 1;
   master.connect(comp); comp.connect(ctx.destination);
   const len = ctx.sampleRate * 4;
   const white = ctx.createBuffer(1, len, ctx.sampleRate);
@@ -151,6 +155,31 @@ function ensureCtx(){
   noiseBuffers = {white, brown, pink};
   return ctx;
 }
+function unlockAudio(){
+  ensureCtx();
+  if (ctx.state === 'suspended') ctx.resume();
+  // iOS: route through media playback so the silent switch doesn't mute WebAudio.
+  try {
+    if (!mediaEl){
+      const sr = 8000, len = sr, buf = new Int16Array(len);
+      const wav = new DataView(new ArrayBuffer(44 + len*2));
+      const wstr = (o,s) => { for (let i=0;i<s.length;i++) wav.setUint8(o+i, s.charCodeAt(i)); };
+      wstr(0,'RIFF'); wav.setUint32(4, 36+len*2, true); wstr(8,'WAVEfmt ');
+      wav.setUint32(16,16,true); wav.setUint16(20,1,true); wav.setUint16(22,1,true);
+      wav.setUint32(24,sr,true); wav.setUint32(28,sr*2,true); wav.setUint16(32,2,true); wav.setUint16(34,16,true);
+      wstr(36,'data'); wav.setUint32(40,len*2,true);
+      mediaEl = new Audio(URL.createObjectURL(new Blob([wav.buffer], {type:'audio/wav'})));
+      mediaEl.loop = true; mediaEl.volume = 0.01; mediaEl.setAttribute('playsinline','');
+    }
+    const pr = mediaEl.play(); if (pr) pr.catch(() => {});
+  } catch(e) {}
+  // silent buffer kick inside the user gesture
+  try {
+    const s = ctx.createBufferSource();
+    s.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+    s.connect(ctx.destination); s.start(0);
+  } catch(e) {}
+}
 class Layer {
   constructor(sound, volume){
     ensureCtx();
@@ -159,9 +188,9 @@ class Layer {
     this.gain.connect(master);
     this.nodes = []; this.timers = []; this.stopped = false;
     this.build();
-    this.gain.gain.linearRampToValueAtTime(volume * 0.55, ctx.currentTime + 1.2);
+    this.gain.gain.linearRampToValueAtTime(volume * 0.9, ctx.currentTime + 1.2);
   }
-  setVolume(v){ this.volume = v; if(!this.stopped) this.gain.gain.linearRampToValueAtTime(v*0.55, ctx.currentTime + 0.15); }
+  setVolume(v){ this.volume = v; if(!this.stopped) this.gain.gain.linearRampToValueAtTime(v*0.9, ctx.currentTime + 0.15); }
   stop(fade=0.8){
     this.stopped = true;
     this.timers.forEach(t => { clearInterval(t); clearTimeout(t); });
@@ -371,7 +400,7 @@ function toast(msg){
 function activeIds(){ return [...state.layers.keys()]; }
 
 function playSound(id, volume){
-  ensureCtx();
+  unlockAudio();
   if (state.layers.has(id)) { if (volume != null) setLayerVolume(id, volume); return; }
   const v = volume ?? volOf(id);
   state.volumes[id] = v;
@@ -391,7 +420,7 @@ function setLayerVolume(id, v){
   $$(`[data-volpct="${id}"]`).forEach(el => el.textContent = Math.round(v*100) + '%');
 }
 function playMix(mix, name){
-  ensureCtx();
+  unlockAudio();
   const wanted = new Set(mix.map(m => m[0]));
   [...state.layers.keys()].forEach(id => { if (!wanted.has(id)) { state.layers.get(id).stop(); state.layers.delete(id); } });
   mix.forEach(([id, v]) => {
@@ -403,6 +432,7 @@ function playMix(mix, name){
   persistVolumes(); refresh();
 }
 function stopAll(){
+  if (mediaEl) mediaEl.pause();
   state.layers.forEach(l => l.stop(0.5));
   state.layers.clear(); state.paused = false; state.nowName = '';
   refresh();
@@ -554,6 +584,13 @@ const timer = { total: 25*60, left: 25*60, endAt: null, tick: null, running: fal
 function fmt(s){ s = Math.max(0, Math.ceil(s)); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
 function renderTimer(){
   $('#timerText').textContent = fmt(timer.left);
+  const ft = $('#timerTextFull'); if (ft) ft.textContent = fmt(timer.left);
+  const fr = $('#ringFgFull');
+  if (fr) fr.style.strokeDashoffset = String(779 * (1 - (timer.total ? timer.left/timer.total : 0)));
+  const fb = $('#timerBtnFull');
+  if (fb) fb.textContent = timer.running ? 'Pause' : (timer.left < timer.total && timer.left > 0 ? 'Resume' : 'Start');
+  const taskEl = $('#timerFullTask');
+  if (taskEl) taskEl.textContent = $('#taskInput').value.trim() || 'Focus';
   const frac = timer.total ? timer.left / timer.total : 0;
   $('#ringFg').style.strokeDashoffset = String(779 * (1 - frac));
   $('#timerBtn').textContent = timer.running ? 'Pause' : (timer.left < timer.total && timer.left > 0 ? 'Resume' : 'Start');
@@ -563,7 +600,7 @@ function renderTimer(){
     : 'One small step<br>at a time';
 }
 function chime(){
-  ensureCtx();
+  unlockAudio();
   [523.25, 659.25, 783.99].forEach((f, i) => {
     const o = ctx.createOscillator(), g = ctx.createGain(), t0 = ctx.currentTime + i*0.35;
     o.type = 'sine'; o.frequency.value = f;
@@ -579,7 +616,7 @@ function timerDone(){
   toast('Done. Nice work — that counted.');
   if ($('#fadeToggle').checked && state.layers.size && master){
     master.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 6);
-    setTimeout(() => { stopAll(); if (master) master.gain.value = 0.9; }, 6500);
+    setTimeout(() => { stopAll(); if (master) master.gain.value = 1; }, 6500);
   }
   if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
 }
@@ -609,6 +646,15 @@ function renderTimerPresets(){
   });
 }
 
+function openTimerFull(){
+  $('#timerFull').classList.remove('hidden');
+  renderTimer();
+  try { const el = $('#timerFull'); if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); } catch(e) {}
+}
+function closeTimerFull(){
+  $('#timerFull').classList.add('hidden');
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch(e) {}
+}
 /* ---------- Shell / wiring ---------- */
 function showView(name){
   $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
@@ -645,7 +691,11 @@ function init(){
   $('#miniStop').onclick = stopAll;
   $('#nowAdjust').onclick = () => showView('mixes');
   $('#nowTimer').onclick = () => showView('timer');
-  $('#timerBtn').onclick = toggleTimer;
+  $('#timerBtn').onclick = () => { const was = timer.running; toggleTimer(); if (!was && timer.running) openTimerFull(); };
+  $('#timerExit').innerHTML = icon('close');
+  $('#timerExit').onclick = closeTimerFull;
+  $('#timerBtnFull').onclick = toggleTimer;
+  $('#timerResetFull').onclick = () => { timer.running = false; clearInterval(timer.tick); timer.left = timer.total; renderTimer(); };
   $('#timerReset').onclick = () => {
     timer.running = false; clearInterval(timer.tick); timer.left = timer.total; renderTimer();
   };
@@ -656,6 +706,8 @@ function init(){
     c.textContent = (Date.now() % 8000) < 4000 ? 'Breathe in…' : '…breathe out';
   }, 500);
   renderModes(); renderTimerPresets(); renderTimer(); refresh();
+  setTimeout(() => { const s = $('#splash'); if (s) s.remove(); }, 2800);
+  document.addEventListener('pointerdown', () => { if (state.layers.size) unlockAudio(); }, {passive:true});
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 document.addEventListener('DOMContentLoaded', init);
