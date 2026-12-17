@@ -553,7 +553,9 @@ function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;',
 function refresh(){
   renderSounds(); renderMixes();
   const ids = activeIds(), playing = ids.length && !state.paused;
-  $('#miniPlayer').classList.toggle('hidden', !ids.length || state.view === 'player');
+  const showMini = !!ids.length && state.view !== 'player';
+  $('#miniPlayer').classList.toggle('hidden', !showMini);
+  document.body.classList.toggle('has-mini', showMini);
   if (ids.length){
     const names = ids.map(id => byId[id].name).join(' + ');
     $('#nowTitle').textContent = state.nowName || 'Your mix';
@@ -563,6 +565,7 @@ function refresh(){
   }
   $('#nowPlayPause').innerHTML = icon(playing ? 'pause' : 'play');
   $('#miniPlayPause').innerHTML = icon(playing ? 'pause' : 'play');
+  $('#miniStop').innerHTML = icon('stop');
   if ('mediaSession' in navigator && ids.length){
     navigator.mediaSession.metadata = new MediaMetadata({
       title: state.nowName || 'Focera mix',
@@ -578,7 +581,9 @@ function refresh(){
 
 function refreshMini(){
   const ids = activeIds();
-  $('#miniPlayer').classList.toggle('hidden', !ids.length || state.view === 'player');
+  const showMini = !!ids.length && state.view !== 'player';
+  $('#miniPlayer').classList.toggle('hidden', !showMini);
+  document.body.classList.toggle('has-mini', showMini);
 }
 /* ---------- Timer ---------- */
 const timer = { total: 25*60, left: 25*60, endAt: null, tick: null, running: false };
