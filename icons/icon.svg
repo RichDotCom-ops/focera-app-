@@ -1,7 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#f6f1e7"/>
-  <circle cx="402" cy="104" r="27" fill="#cfc9ec"/>
-  <circle cx="102" cy="398" r="23" fill="#f5d67a"/>
-  <circle cx="398" cy="402" r="19" fill="#b3c69c"/>
-  <path d="M256 52c9.5 118.5 75.5 184.5 194 194-118.5 9.5-184.5 75.5-194 194-9.5-118.5-75.5-184.5-194-194 118.5-9.5 184.5-75.5 194-194z" fill="#211d19"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdfaf2"/><stop offset="1" stop-color="#f1e8d8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="120" cy="112" r="82" fill="#cfc9ec" opacity=".55"/>
+  <circle cx="400" cy="396" r="92" fill="#f5d67a" opacity=".5"/>
+  <circle cx="408" cy="112" r="42" fill="#b3c69c" opacity=".55"/>
+  <circle cx="108" cy="402" r="38" fill="#f6ddd2" opacity=".85"/>
+  <path d="M256 42c10.8 124.5 79.5 193.2 204 204-124.5 10.8-193.2 79.5-204 204-10.8-124.5-79.5-193.2-204-204 124.5-10.8 193.2-79.5 204-204z" fill="#211d19"/>
 </svg>
