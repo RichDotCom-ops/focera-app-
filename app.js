@@ -1215,7 +1215,10 @@ function init(){
   $('#themeBtn').onclick = openSettings;
   $('#nowAdjust').onclick = () => showView('mixes');
   $('#nowTimer').onclick = openSleepTimer;
+  $('#playerBack').innerHTML = icon('back');
   $('#playerBack').onclick = () => showView('home');
+  $('#nowSave').innerHTML = icon('heart') + '<span>Save mix</span>';
+  $('#nowSave').onclick = () => { showView('mixes'); toast('Name your mix and tap Save'); const i = $('#mixName'); if (i) i.focus(); };
   $('#playerStop').onclick = () => { stopAll(); toast('Stopped'); };
   $('#nowPlayPause').onclick = togglePauseAll;
   $('#miniPlayPause').onclick = togglePauseAll;
