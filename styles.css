@@ -391,3 +391,4 @@ body.has-mini #starGuide{bottom:calc(178px + env(safe-area-inset-bottom))}
 .tour-dots span{width:8px;height:8px;border-radius:50%;background:var(--line)}
 .tour-dots span.active{width:24px;border-radius:99px;background:var(--purple)}
 @media (prefers-reduced-motion:reduce){#starGuide,.tour-star{animation:none}}
+.head-actions{display:flex;gap:10px}

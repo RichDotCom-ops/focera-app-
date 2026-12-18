@@ -1103,6 +1103,14 @@ function init(){
   const dark = localStorage.getItem('focera-theme') === 'dark' ||
     (!localStorage.getItem('focera-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
   document.body.classList.toggle('dark', dark);
+  const setNightIcon = () => $('#nightBtn').innerHTML = icon(document.body.classList.contains('dark') ? 'sun' : 'moon');
+  setNightIcon();
+  $('#nightBtn').onclick = () => {
+    const dark = document.body.classList.toggle('dark');
+    localStorage.setItem('focera-theme', dark ? 'dark' : 'light');
+    setNightIcon();
+    toast(dark ? 'Night mode on' : 'Night mode off');
+  };
   $('#themeBtn').innerHTML = icon('gear');
   $('#themeBtn').setAttribute('aria-label','Settings');
   $('#themeBtn').onclick = openSettings;
