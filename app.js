@@ -1205,6 +1205,12 @@ function init(){
   $('#themeBtn').onclick = openSettings;
   $('#nowAdjust').onclick = () => showView('mixes');
   $('#nowTimer').onclick = openSleepTimer;
+  $('#playerBack').onclick = () => showView('home');
+  $('#playerStop').onclick = () => { stopAll(); toast('Stopped'); };
+  $('#nowPlayPause').onclick = togglePauseAll;
+  $('#miniPlayPause').onclick = togglePauseAll;
+  $('#miniStop').onclick = () => { stopAll(); toast('Stopped'); };
+  $('#miniPlayer').onclick = e => { if (e.target.closest('button')) return; showView('player'); };
   $('#timerBtn').onclick = () => { const was = timer.running; toggleTimer(); if (!was && timer.running) openTimerFull(); };
   $('#timerExit').innerHTML = icon('close');
   $('#timerExit').onclick = closeTimerFull;
