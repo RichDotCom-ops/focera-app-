@@ -115,13 +115,13 @@ const byId = Object.fromEntries(SOUNDS.map(s => [s.id, s]));
 const CATS = ['All','Calm','Focus','Sleep','Energy','Nature','Music'];
 
 const MODES = [
-  {id:'calm', name:'Calm down', sub:'Slow your mind', icon:'wind', bg:'linear-gradient(135deg,#a5b4fc,#8b7cf6)', color:'#fff',
+  {id:'calm', name:'Calm down', sub:'Slow your mind', icon:'wind', bg:'var(--purple-soft)', color:'#fff', grad:'linear-gradient(135deg,#a5b4fc,#8b7cf6)',
    mix:[['calm-rain',0.7],['calm-pad',0.45]]},
-  {id:'focus', name:'Focus', sub:'One thing at a time', icon:'target', bg:'linear-gradient(135deg,#7dd3fc,#3b82c4)', color:'#fff',
+  {id:'focus', name:'Focus', sub:'One thing at a time', icon:'target', bg:'var(--blue-soft)', color:'#fff', grad:'linear-gradient(135deg,#7dd3fc,#3b82c4)',
    mix:[['brown-noise',0.75],['focus-pad',0.4]]},
-  {id:'moving', name:'Get Moving', sub:'Energy to move your body', icon:'bolt', bg:'linear-gradient(135deg,#fcd34d,#f97316)', color:'#fff',
+  {id:'moving', name:'Get Moving', sub:'Energy to move your body', icon:'bolt', bg:'var(--amber-soft)', color:'#fff', grad:'linear-gradient(135deg,#fcd34d,#f97316)',
    mix:[['workout-128',0.9]]},
-  {id:'sleep', name:'Sleep', sub:'Wind down gently', icon:'moon', bg:'linear-gradient(135deg,#c4b5fd,#6d5df6)', color:'#fff',
+  {id:'sleep', name:'Sleep', sub:'Wind down gently', icon:'moon', bg:'var(--pink-soft)', color:'#fff', grad:'linear-gradient(135deg,#c4b5fd,#6d5df6)',
    mix:[['sleep-rain',0.65],['moon-pad',0.4]]},
 ];
 const PRESETS = [
@@ -694,7 +694,7 @@ const CAT_COLOR = {Calm:'#6d5df6', Focus:'#3b82c4', Sleep:'#6d5df6', Energy:'#d9
 function renderModes(){
   $('#modeGrid').innerHTML = MODES.map(m => `
     <button type="button" class="mode-card" data-mode="${m.id}" style="background:${m.bg}">
-      <span class="ic" style="color:${m.color}">${icon(m.icon)}</span>
+      <span class="ic" style="background:${m.grad};color:${m.color}">${icon(m.icon)}</span>
       <span><b>${m.name}</b><span class="sub">${m.sub}</span></span>
       <span class="chev">${icon('chev')}</span>
     </button>`).join('');

@@ -306,3 +306,49 @@ body.dark #view-timer::after{background:#164e63}
   animation:confettiFall 2.6s ease-in forwards}
 @keyframes confettiFall{to{transform:translateY(108vh) rotate(680deg);opacity:.85}}
 @media (prefers-reduced-motion:reduce){.float-star,#view-timer::before,#view-timer::after,.star-face .eye{animation:none}}
+
+/* Right-sized scale (from Hassan's screenshots: everything was oversized) */
+#app{padding-left:18px;padding-right:18px}
+h1{font-size:29px;margin:12px 0 4px}
+h1.large-title{font-size:28px;margin-top:16px}
+.lede{font-size:15px;margin-bottom:18px}
+.logo{width:32px;height:32px;border-radius:9px}
+.brand-name{font-size:15px}
+.icon-btn{width:40px;height:40px}
+.mode-grid{gap:11px}
+.mode-card{padding:14px 16px;min-height:74px;border-radius:20px;gap:14px}
+.mode-card .ic{width:46px;height:46px}
+.mode-card .ic svg{width:23px;height:23px}
+.mode-card b{font-size:17px}
+.mode-card span.sub{font-size:13px}
+.section-title{margin:22px 4px 8px;font-size:14px}
+.row{padding:12px 14px;gap:12px}
+.row .ic{width:44px;height:44px}
+.row .ic svg{width:22px;height:22px}
+.row b{font-size:15.5px}
+.row span.desc{font-size:12.5px}
+.row-play{width:42px;height:42px}
+.check{width:31px;height:31px}
+.mini{padding:9px 11px;border-radius:18px}
+.mini-logo{width:38px;height:38px;border-radius:11px}
+.mini-btn{width:42px;height:42px}
+.mini-text div{font-size:14.5px}
+.tab{font-size:11px;min-height:48px}
+.tab svg{width:23px;height:23px}
+.nav-row{margin-top:2px;min-height:44px}
+.breathing-star{width:min(52vw,205px);height:min(52vw,205px)}
+.star-wrap{margin-top:8px}
+.player-title{font-size:27px;margin:10px 0 3px}
+#nowSub{font-size:14.5px}
+.breathe-cue{margin:16px 0 4px;font-size:15px}
+.now-controls{gap:10px;margin-top:10px}
+.play-btn{width:62px;height:62px;flex:0 0 auto}
+.play-btn svg{width:26px;height:26px}
+.pill-btn{padding:10px 14px;min-height:44px;font-size:14px;white-space:nowrap}
+.save-pill{padding:10px 16px;min-height:44px;font-size:14.5px}
+.player-actions .save-pill{margin-top:18px}
+.primary-btn{padding:14px;font-size:16px;min-height:52px}
+input[type=search],input[type=text]{padding:12px 14px;font-size:15px}
+.timer-wrap{width:min(78vw,262px);height:min(78vw,262px)}
+#timerText{font-size:52px}
+.foot-note{font-size:14px;margin-top:22px}
