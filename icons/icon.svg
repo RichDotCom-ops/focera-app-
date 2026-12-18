@@ -7,7 +7,7 @@
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
   <circle cx="96" cy="404" r="34" fill="#cfc9ec" opacity=".65"/>
   <circle cx="420" cy="96" r="24" fill="#b3c69c" opacity=".65"/>
-  <rect x="118" y="118" width="276" height="276" rx="72" fill="#211d19"/>
+  <rect x="118" y="118" width="276" height="276" rx="72" fill="#111111"/>
   <circle cx="352" cy="160" r="17" fill="#f5d67a"/>
   <circle cx="206" cy="256" r="27" fill="#f6f1e7"/>
   <g fill="none" stroke="#f6f1e7" stroke-linecap="round">
