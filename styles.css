@@ -352,3 +352,11 @@ input[type=search],input[type=text]{padding:12px 14px;font-size:15px}
 .timer-wrap{width:min(78vw,262px);height:min(78vw,262px)}
 #timerText{font-size:52px}
 .foot-note{font-size:14px;margin-top:22px}
+/* Timer compact: everything fits, chips never clip */
+.timer-wrap{width:min(72vw,244px);height:min(72vw,244px);margin:2px auto 14px}
+#timerText{font-size:48px}
+.cute-star{width:56px;height:56px;top:5%}
+#timerPresets{flex-wrap:nowrap;overflow:visible}
+#timerPresets .chip{flex:1;padding:9px 2px;font-size:14px;min-height:44px}
+#view-timer .lede{margin-bottom:8px}
+#taskInput{margin-bottom:12px}

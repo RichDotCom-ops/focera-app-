@@ -26,6 +26,7 @@ const ICON_PATHS = {
   leaf:'<path d="M11 20.5A7 7 0 0 1 4 13.5C4 9.5 8 5.5 13 4.5c3.8-.8 7 .2 7 .2s-.4 4.8-2 7.8c-1.6 3.1-4 8-7 8z"/><path d="M4.5 21c3.8-5.8 7.8-9.8 11.5-11.8"/>',
   bird:'<path d="M4 15.5c4.2 0 6.3-2.1 7.4-5.2L15.6 7l-1 4.2c2.1 0 4.2 1.1 5.3 3.2-2.1 0-3.2.5-4.2 1.6C14.6 19.4 10.4 21.5 6.3 20.5L4.2 22.6l1-4.2C4.1 17.9 3.6 16.8 4 15.5z"/><circle cx="14.2" cy="9.4" r=".9" fill="currentColor" stroke="none"/>',
   star:'<path d="m12 3.2 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.6l-5.2 2.8 1-5.9L3.5 9.4l5.9-.8z" fill="currentColor" stroke="none"/>',
+  gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
   share:'<path d="M12 3v13"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>',
   heart:'<path d="M19.8 5.1a5 5 0 0 0-7.1 0l-.7.7-.7-.7a5 5 0 1 0-7.1 7.1l7.8 7.8 7.8-7.8a5 5 0 0 0 0-7.1z" fill="currentColor" stroke="none"/>',
   trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
@@ -824,6 +825,43 @@ function refreshMini(){
   $('#miniPlayer').classList.toggle('hidden', !showMini);
   document.body.classList.toggle('has-mini', showMini);
 }
+/* ---------- Settings ---------- */
+function openSettings(){
+  const old = $('#settingsSheet'); if (old) old.remove();
+  const dark = document.body.classList.contains('dark');
+  const sheet = document.createElement('div');
+  sheet.id = 'settingsSheet'; sheet.className = 'sheet-backdrop';
+  sheet.innerHTML = `<div class="sheet" role="dialog" aria-label="Settings">
+    <div class="sheet-title">Settings</div>
+    <label class="toggle-row" style="box-shadow:none;margin-top:14px">
+      <span>Dark mode</span>
+      <input type="checkbox" id="setDark" ${dark ? 'checked' : ''}>
+    </label>
+    <button type="button" class="sheet-btn" id="setReplay">Replay welcome screens</button>
+    <button type="button" class="sheet-btn" id="setShare">Share Focera with a friend</button>
+    <p class="muted center small" style="margin:16px 0 4px">Focera — music that moves with your mind.<br>60 sounds, made for ADHD brains. No streaks, no scores.</p>
+    <button type="button" class="sheet-btn cancel" id="setClose">Done</button>
+  </div>`;
+  document.body.appendChild(sheet);
+  sheet.querySelector('#setDark').onchange = e => {
+    document.body.classList.toggle('dark', e.target.checked);
+    localStorage.setItem('focera-theme', e.target.checked ? 'dark' : 'light');
+  };
+  sheet.querySelector('#setReplay').onclick = () => {
+    sheet.remove();
+    localStorage.removeItem('focera-onboarded');
+    const ob = $('#onboarding'); ob.classList.remove('hidden');
+    $('#obPages').scrollTo({left: 0});
+  };
+  sheet.querySelector('#setShare').onclick = async () => {
+    const url = location.origin + location.pathname;
+    try { if (navigator.share) await navigator.share({title:'Focera', text:'Focera — calm down, focus, sleep. Made for ADHD brains.', url});
+      else throw 0; }
+    catch(e){ if (!e || e.name !== 'AbortError'){ try{ await navigator.clipboard.writeText(url); toast('Focera link copied'); }catch(e2){} } }
+  };
+  sheet.querySelector('#setClose').onclick = () => sheet.remove();
+  sheet.onclick = e => { if (e.target === sheet) sheet.remove(); };
+}
 /* ---------- Onboarding + share ---------- */
 function initOnboarding(){
   $$('[data-ob-icon]').forEach(el => el.innerHTML = icon(el.dataset.obIcon));
@@ -924,7 +962,7 @@ function renderTimer(){
   $('#timerText').textContent = fmt(timer.left);
   const ft = $('#timerTextFull'); if (ft) ft.textContent = fmt(timer.left);
   const fr = $('#ringFgFull');
-  if (fr) fr.style.strokeDashoffset = String(779 * (1 - (timer.total ? timer.left/timer.total : 0)));
+  if (fr) fr.style.strokeDashoffset = String(779 * (timer.total ? timer.left/timer.total : 1));
   const fb = $('#timerBtnFull');
   if (fb) fb.textContent = timer.running ? 'Pause' : (timer.left < timer.total && timer.left > 0 ? 'Resume' : 'Start');
   // little star rides around the ring as time passes
@@ -938,7 +976,7 @@ function renderTimer(){
   const taskEl = $('#timerFullTask');
   if (taskEl) taskEl.textContent = $('#taskInput').value.trim() || 'Focus';
   const frac = timer.total ? timer.left / timer.total : 0;
-  $('#ringFg').style.strokeDashoffset = String(779 * (1 - frac));
+  $('#ringFg').style.strokeDashoffset = String(779 * frac);
   $('#timerBtn').textContent = timer.running ? 'Pause' : (timer.left < timer.total && timer.left > 0 ? 'Resume' : 'Start');
   const task = $('#taskInput').value.trim();
   $('#timerSub').innerHTML = timer.running
@@ -1020,6 +1058,7 @@ function showView(name){
   $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === name));
   window.scrollTo({top: 0});
   refreshMini();
+  if (name === 'timer') requestAnimationFrame(renderTimer);
 }
 function init(){
   const h = new Date().getHours();
@@ -1029,38 +1068,9 @@ function init(){
   const dark = localStorage.getItem('focera-theme') === 'dark' ||
     (!localStorage.getItem('focera-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
   document.body.classList.toggle('dark', dark);
-  const setThemeIcon = () => $('#themeBtn').innerHTML = icon(document.body.classList.contains('dark') ? 'sun' : 'moon');
-  setThemeIcon();
-  $('#themeBtn').onclick = () => {
-    document.body.classList.toggle('dark');
-    localStorage.setItem('focera-theme', document.body.classList.contains('dark') ? 'dark' : 'light');
-    setThemeIcon();
-  };
-  $('#search').oninput = e => { state.query = e.target.value.trim().toLowerCase(); renderSounds(); };
-  $('#saveMix').onclick = () => {
-    const ids = activeIds();
-    if (!ids.length){ toast('Play some sounds first, then save your mix'); return; }
-    const name = $('#mixName').value.trim() || ('My Mix ' + (state.saved.length + 1));
-    state.saved.unshift({name, mix: ids.map(id => [id, volOf(id)])});
-    localStorage.setItem('focera-saved', JSON.stringify(state.saved));
-    $('#mixName').value = '';
-    renderMixes(); toast('Saved “' + name + '”');
-  };
-  $('#nowPlayPause').onclick = togglePauseAll;
-  $('#miniPlayPause').onclick = togglePauseAll;
-  $('#miniStop').onclick = stopAll;
-  $('#playerBack').innerHTML = icon('back');
-  $('#playerBack').onclick = () => showView('home');
-  $('#playerStop').onclick = () => { stopAll(); showView('home'); };
-  $('#nowSave').innerHTML = icon('heart') + '<span>Save</span>';
-  $('#nowSave').onclick = () => {
-    const ids = activeIds(); if (!ids.length) return;
-    const name = state.nowName || 'My Mix';
-    if (state.saved.some(m => m.name === name)) { toast('Already in your saved mixes'); return; }
-    state.saved.unshift({name, mix: ids.map(id => [id, volOf(id)])});
-    localStorage.setItem('focera-saved', JSON.stringify(state.saved));
-    renderMixes(); toast('Saved “' + name + '”');
-  };
+  $('#themeBtn').innerHTML = icon('gear');
+  $('#themeBtn').setAttribute('aria-label','Settings');
+  $('#themeBtn').onclick = openSettings;
   $('#nowAdjust').onclick = () => showView('mixes');
   $('#nowTimer').onclick = openSleepTimer;
   $('#timerBtn').onclick = () => { const was = timer.running; toggleTimer(); if (!was && timer.running) openTimerFull(); };
