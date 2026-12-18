@@ -805,9 +805,13 @@ const state = {
   paused: false,
   nowName: '',
   saved: JSON.parse(localStorage.getItem('focera-saved') || '[]'),
+  start: null,             // user's chosen start: {type:'sound',id} | {type:'mix',name,mix}
+  last: null,              // most recently played mix snapshot {name, mix}
   cat: 'All', query: '', view: 'home',
 };
 try { state.volumes = JSON.parse(localStorage.getItem('focera-volumes') || '{}'); } catch(e) {}
+try { state.start = JSON.parse(localStorage.getItem('focera-start') || 'null'); } catch(e) {}
+try { state.last = JSON.parse(localStorage.getItem('focera-last') || 'null'); } catch(e) {}
 const volOf = id => state.volumes[id] ?? 0.7;
 function persistVolumes(){ localStorage.setItem('focera-volumes', JSON.stringify(state.volumes)); }
 function toast(msg){
@@ -823,6 +827,11 @@ function playSound(id, volume){
   state.volumes[id] = v;
   state.layers.set(id, new Layer(byId[id], v));
   state.paused = false;
+  try {
+    state.last = {name: state.layers.size === 1 ? byId[id].name : 'Your mix',
+      mix: [...state.layers.keys()].map(k => [k, volOf(k)])};
+    localStorage.setItem('focera-last', JSON.stringify(state.last));
+  } catch(e) {}
   if (master && ctx && master.gain.value < 0.5){ master.gain.cancelScheduledValues(ctx.currentTime); master.gain.value = 1; }
   refresh();
 }
@@ -847,6 +856,10 @@ function playMix(mix, name){
     else state.layers.set(id, new Layer(byId[id], v));
   });
   state.paused = false; state.nowName = name || '';
+  try {
+    state.last = {name: name || '', mix: mix.filter(([id]) => byId[id]).map(([id, v]) => [id, v])};
+    localStorage.setItem('focera-last', JSON.stringify(state.last));
+  } catch(e) {}
   persistVolumes(); refresh();
 }
 function stopAll(){
@@ -892,13 +905,102 @@ function renderModes(){
     showView('player');
   });
 }
+/* ---------- Your start (personal start sound/mix) ---------- */
+function startChoice(){
+  const st = state.start;
+  if (st && st.type === 'sound' && byId[st.id]){
+    const s = byId[st.id];
+    return {label: s.name, sub: 'Your start sound', mix: [[st.id, volOf(st.id)]], icon: s.icon, bg: CAT_GRAD[s.cat], picked: true};
+  }
+  if (st && st.type === 'mix' && Array.isArray(st.mix)){
+    const mix = st.mix.filter(([id]) => byId[id]);
+    if (mix.length) return {label: st.name || 'Your mix', sub: 'Your start mix · ' + mix.map(([id]) => byId[id].name).join(' + '), mix, icon: 'layers', bg: '#cfc9ec', picked: true};
+  }
+  if (state.last && Array.isArray(state.last.mix)){
+    const mix = state.last.mix.filter(([id]) => byId[id]);
+    if (mix.length) return {label: state.last.name || 'Your last mix', sub: 'Last played · ' + mix.map(([id]) => byId[id].name).join(' + '), mix, icon: 'replay', bg: '#b9cfe0', picked: false};
+  }
+  return null;
+}
+function setStart(choice){
+  state.start = choice;
+  try {
+    if (choice) localStorage.setItem('focera-start', JSON.stringify(choice));
+    else localStorage.removeItem('focera-start');
+  } catch(e) {}
+  renderStart();
+}
+function renderStart(){
+  const el = $('#startCard'); if (!el) return;
+  const c = startChoice();
+  if (!c){
+    el.innerHTML = `<button type="button" class="start-card invite" id="startPick">
+      <span class="ic" style="background:#b9cfe0;color:#211d19">${icon('sparkle')}</span>
+      <span class="start-txt"><span class="start-eyebrow">Your start</span><b>Pick your start sound</b><span class="sub">Choose the sound or mix that starts your day</span></span>
+      <span class="start-chev">${icon('chev')}</span>
+    </button>`;
+    el.querySelector('#startPick').onclick = openStartPicker;
+    return;
+  }
+  el.innerHTML = `<div class="start-card" style="background:${c.bg}">
+    <span class="ic">${icon(c.icon)}</span>
+    <span class="start-txt"><span class="start-eyebrow">Your start</span><b>${escapeHtml(c.label)}</b><span class="sub">${escapeHtml(c.sub)}</span>
+    <button type="button" class="start-change" id="startChange">Change</button></span>
+    <button type="button" class="start-play" id="startPlay" aria-label="Play ${escapeHtml(c.label)}">${icon('play')}</button>
+  </div>`;
+  el.querySelector('#startPlay').onclick = () => { playMix(c.mix, c.label); showView('player'); };
+  el.querySelector('#startChange').onclick = openStartPicker;
+}
+function openStartPicker(){
+  const old = $('#startSheet'); if (old) old.remove();
+  const cur = state.start;
+  const isCurSound = id => !!(cur && cur.type === 'sound' && cur.id === id);
+  const isCurMix = name => !!(cur && cur.type === 'mix' && cur.name === name);
+  const sheet = document.createElement('div');
+  sheet.id = 'startSheet'; sheet.className = 'sheet-backdrop';
+  sheet.innerHTML = `<div class="sheet" role="dialog" aria-label="Choose your start sound">
+    <div class="sheet-title">My start sound</div>
+    <p class="muted center small" style="margin:6px 0 10px">The big play button on Home plays this — your choice, every time.</p>
+    <div class="start-scroll">
+    ${state.saved.length ? `<div class="start-group-title">Your saved mixes</div>` + state.saved.map((m, i) => `
+      <button type="button" class="set-row set-btn start-opt" data-start-mix="${i}">
+        <span class="set-ic" style="background:#cfc9ec;color:#211d19">${icon('heart')}</span>
+        <span class="set-txt"><b>${escapeHtml(m.name)}</b><span>${m.mix.map(x => byId[x[0]]?.name).filter(Boolean).join(' + ')}</span></span>
+        ${isCurMix(m.name) ? `<span class="start-cur">${icon('check')}</span>` : ''}
+      </button>`).join('') : ''}
+    <div class="start-group-title">Sounds</div>
+    ${SOUNDS.map(s => `
+      <button type="button" class="set-row set-btn start-opt" data-start-sound="${s.id}">
+        <span class="set-ic" style="background:${CAT_GRAD[s.cat]};color:#211d19">${icon(s.icon)}</span>
+        <span class="set-txt"><b>${s.name}</b><span>${s.cat} · ${s.desc}</span></span>
+        ${isCurSound(s.id) ? `<span class="start-cur">${icon('check')}</span>` : ''}
+      </button>`).join('')}
+    </div>
+    ${cur ? '<button type="button" class="sheet-btn danger" id="startClear">Clear my start (use last played)</button>' : ''}
+    <button type="button" class="sheet-btn cancel" id="startClose">Done</button>
+  </div>`;
+  document.body.appendChild(sheet);
+  sheet.querySelectorAll('[data-start-sound]').forEach(b => b.onclick = () => {
+    setStart({type: 'sound', id: b.dataset.startSound});
+    sheet.remove(); toast('Start sound: ' + byId[b.dataset.startSound].name);
+  });
+  sheet.querySelectorAll('[data-start-mix]').forEach(b => b.onclick = () => {
+    const m = state.saved[+b.dataset.startMix];
+    setStart({type: 'mix', name: m.name, mix: m.mix.map(([id, v]) => [id, v])});
+    sheet.remove(); toast('Start mix: ' + m.name);
+  });
+  const clear = sheet.querySelector('#startClear');
+  if (clear) clear.onclick = () => { setStart(null); sheet.remove(); toast('Start cleared — Home shows your last played'); };
+  sheet.querySelector('#startClose').onclick = () => sheet.remove();
+  sheet.onclick = e => { if (e.target === sheet) sheet.remove(); };
+}
 function soundRow(s){
   const on = state.layers.has(s.id);
   return `<div class="row sound-row ${on ? 'active' : ''}" data-row="${s.id}" role="button" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${s.name}">
     <span class="ic" style="background:${CAT_GRAD[s.cat]};color:#211d19">${icon(s.icon)}</span>
     <span><b>${s.name}</b><span class="desc">${s.desc}</span></span>
     <span class="spacer"></span>
-    <span class="check">${icon(on ? 'check' : 'plus')}</span>
+    <button type="button" class="flip-toggle ${on ? 'on' : ''}" data-flip="${s.id}" aria-label="${on ? 'Remove ' + s.name : 'Add ' + s.name}" title="${on ? 'Remove' : 'Add'}">${icon(on ? 'close' : 'check')}</button>
   </div>`;
 }
 function renderSounds(){
@@ -911,6 +1013,7 @@ function renderSounds(){
   $('#soundList').innerHTML = list.length ? list.map(soundRow).join('')
     : '<div class="empty">No sounds match. Try “rain” or “workout”.</div>';
   $$('#soundList [data-row]').forEach(r => r.onclick = () => toggleSound(r.dataset.row));
+  $$('#soundList [data-flip]').forEach(b => b.onclick = e => { e.stopPropagation(); toggleSound(b.dataset.flip); });
 }
 function bindSoundRows(root){
   root.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => toggleSound(b.dataset.toggle));
@@ -978,7 +1081,7 @@ function renderMixes(){
 function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 function refresh(){
-  renderSounds(); renderMixes();
+  renderSounds(); renderMixes(); renderStart();
   const ids = activeIds(), playing = ids.length && !state.paused;
   const showMini = !!ids.length && state.view !== 'player';
   $('#miniPlayer').classList.toggle('hidden', !showMini);
@@ -1060,6 +1163,11 @@ function openSettings(){
       <span class="set-txt"><b>Dark mode</b><span>Easy on the eyes at night</span></span>
       <span class="ios-switch"><input type="checkbox" id="setDark" ${dark ? 'checked' : ''}><span class="track"><span class="thumb"></span></span></span>
     </label>
+    <button type="button" class="set-row set-btn" id="setStart">
+      <span class="set-ic" style="background:#b9cfe0;color:#211d19">${icon('play')}</span>
+      <span class="set-txt"><b>My start sound</b><span>${startChoice() && state.start ? 'Start: ' + escapeHtml(startChoice().label) : 'Pick what the Home play button starts'}</span></span>
+      <span class="set-chev">${icon('chev')}</span>
+    </button>
     <button type="button" class="set-row set-btn" id="setReplay">
       <span class="set-ic" style="background:#cfc9ec;color:#211d19">${icon('replay')}</span>
       <span class="set-txt"><b>Replay welcome screens</b><span>See the intro and tour again</span></span>
@@ -1079,6 +1187,7 @@ function openSettings(){
     <button type="button" class="sheet-btn cancel" id="setClose">Done</button>
   </div>`;
   document.body.appendChild(sheet);
+  sheet.querySelector('#setStart').onclick = () => { sheet.remove(); openStartPicker(); };
   sheet.querySelector('#setDark').onchange = e => {
     document.body.classList.toggle('dark', e.target.checked);
     localStorage.setItem('focera-theme', e.target.checked ? 'dark' : 'light');
@@ -1331,6 +1440,14 @@ function init(){
   $('#playerBack').onclick = () => showView('home');
   $('#nowSave').innerHTML = icon('heart') + '<span>Save mix</span>';
   $('#nowSave').onclick = () => { showView('mixes'); toast('Name your mix and tap Save'); const i = $('#mixName'); if (i) i.focus(); };
+  $('#nowSetStart').innerHTML = icon('sparkle') + '<span>Set as my start</span>';
+  $('#nowSetStart').onclick = () => {
+    const ids = activeIds();
+    if (!ids.length){ toast('Play something first, then set it as your start'); return; }
+    if (ids.length === 1) setStart({type: 'sound', id: ids[0]});
+    else setStart({type: 'mix', name: state.nowName || 'Your mix', mix: ids.map(id => [id, volOf(id)])});
+    toast('Set as your start — find it on Home');
+  };
   $('#playerStop').onclick = () => { stopAll(); toast('Stopped'); };
   $('#nowPlayPause').onclick = togglePauseAll;
   $('#miniPlayPause').onclick = togglePauseAll;
