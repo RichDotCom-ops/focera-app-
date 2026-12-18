@@ -411,3 +411,48 @@ body.has-mini #starGuide{bottom:calc(178px + env(safe-area-inset-bottom))}
 .tour-dots span.active{width:24px;border-radius:99px;background:var(--purple)}
 @media (prefers-reduced-motion:reduce){#starGuide,.tour-star{animation:none}}
 .head-actions{display:flex;gap:10px}
+
+/* ===== Design system v2 — native template discipline (Hassan's reference) =====
+   One radius scale, one shadow, white cards, colored icon tiles, gradient
+   only on icons and primary actions. No website gradients on surfaces. */
+:root{--r-lg:24px;--r-md:18px;--r-sm:14px;--shadow:0 2px 6px rgba(80,60,180,.05),0 14px 34px rgba(80,60,180,.07);
+  --border:1px solid var(--line)}
+body.dark{--shadow:0 2px 6px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35)}
+body{background:
+  radial-gradient(420px 300px at 110% -60px,rgba(196,181,253,.35),transparent 70%),
+  radial-gradient(380px 280px at -30% 240px,rgba(186,230,253,.30),transparent 70%),
+  var(--bg);background-attachment:fixed}
+body.dark{background:
+  radial-gradient(420px 300px at 110% -60px,rgba(109,93,246,.20),transparent 70%),
+  radial-gradient(380px 280px at -30% 240px,rgba(59,130,246,.14),transparent 70%),
+  var(--bg);background-attachment:fixed}
+.section-title{text-transform:uppercase;letter-spacing:.09em;font-size:12px;font-weight:800}
+.group{border:var(--border);border-radius:var(--r-lg)}
+.mode-card{background:var(--card)!important;border:var(--border);border-radius:var(--r-lg);
+  box-shadow:var(--shadow)}
+.mode-card .ic{border-radius:16px;box-shadow:0 8px 18px rgba(109,93,246,.25)}
+.row .ic{border-radius:14px}
+.icon-btn{border:var(--border)}
+.logo{box-shadow:0 8px 18px rgba(109,93,246,.30)}
+input[type=search],input[type=text]{border:var(--border);border-radius:var(--r-sm);box-shadow:none;background:var(--card)}
+.segmented{border-radius:14px}
+.chip.active{border-radius:11px}
+.primary-btn{background:linear-gradient(135deg,#6d5df6,#a855f7);border-radius:var(--r-md);
+  box-shadow:0 12px 26px rgba(139,92,246,.32);color:#fff}
+.primary-btn.big{background:linear-gradient(135deg,#6d5df6,#a855f7);color:#fff}
+.pill-btn{background:var(--card);border:var(--border);box-shadow:var(--shadow)}
+.save-pill{background:var(--card);border:var(--border);box-shadow:var(--shadow)}
+.play-btn{background:linear-gradient(135deg,#6d5df6,#a855f7);box-shadow:0 16px 34px rgba(139,92,246,.40)}
+.star-wrap{background:linear-gradient(165deg,var(--purple-soft),var(--blue-soft));
+  border:var(--border);border-radius:28px;padding:22px 0 14px;margin-top:12px}
+body.dark .star-wrap{background:linear-gradient(165deg,#241d4d,#1d2c4a)}
+.mini{border-radius:22px}
+.tabbar{padding-left:14px;padding-right:14px}
+.tab{border-radius:14px;margin:2px}
+.tab.active{background:var(--purple-soft)}
+.sheet{border-radius:28px}
+.sheet-btn{border-radius:var(--r-md)}
+.set-row{border:var(--border);border-radius:var(--r-md);box-shadow:none}
+.share-btn{border:var(--border);border-radius:var(--r-md);box-shadow:none}
+#timerPresets .chip{border:var(--border);box-shadow:none}
+.timer-wrap{background:radial-gradient(circle at 50% 42%,rgba(139,124,246,.14),transparent 68%)}
