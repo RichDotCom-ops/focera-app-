@@ -259,3 +259,50 @@ body.dark #timerBtn{background:linear-gradient(135deg,#8b7cf6,#c084fc)}
 .player-actions{display:flex;gap:10px;justify-content:center}
 .player-actions .save-pill{margin:24px 0 0}
 @media (prefers-reduced-motion:reduce){.ob-logo,.ob-big-icon{animation:none}}
+
+/* Cute icon bubbles everywhere */
+.row .ic{box-shadow:0 8px 18px rgba(109,93,246,.28)}
+.mode-card .ic{box-shadow:0 10px 22px rgba(109,93,246,.32)}
+.mode-card{box-shadow:var(--shadow)}
+.tab.active svg{transform:scale(1.14)}
+.tab svg{transition:transform .2s cubic-bezier(.2,1.4,.4,1)}
+/* Fun timer */
+#view-timer{position:relative}
+#view-timer::before,#view-timer::after{content:"";position:absolute;border-radius:50%;
+  filter:blur(46px);opacity:.55;pointer-events:none;z-index:-1}
+#view-timer::before{width:230px;height:230px;background:#c4b5fd;top:-40px;right:-70px;
+  animation:blobMove 9s ease-in-out infinite}
+#view-timer::after{width:200px;height:200px;background:#bae6fd;top:300px;left:-90px;
+  animation:blobMove 11s ease-in-out infinite reverse}
+body.dark #view-timer::before{background:#4c3a9e}
+body.dark #view-timer::after{background:#164e63}
+@keyframes blobMove{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-24px,30px) scale(1.15)}}
+.float-star{position:absolute;width:14px;height:14px;z-index:2;pointer-events:none;
+  background:linear-gradient(135deg,#fcd34d,#e879f9);
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  animation:floatStar 3.6s ease-in-out infinite}
+.float-star.s1{left:4%;top:16%}
+.float-star.s2{right:5%;top:10%;animation-delay:.7s;width:18px;height:18px}
+.float-star.s3{left:9%;bottom:14%;animation-delay:1.3s}
+.float-star.s4{right:8%;bottom:20%;animation-delay:1.9s;width:11px;height:11px}
+.float-star.s5{right:16%;top:44%;animation-delay:2.4s;width:10px;height:10px}
+@keyframes floatStar{0%,100%{transform:translateY(0) rotate(0) scale(1);opacity:.75}
+  50%{transform:translateY(-13px) rotate(38deg) scale(1.22);opacity:1}}
+.ring-star{position:absolute;left:50%;top:50%;width:26px;height:26px;z-index:3;pointer-events:none;
+  margin:-13px 0 0 -13px;background:linear-gradient(135deg,#fde68a,#f59e0b);
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  filter:drop-shadow(0 4px 8px rgba(245,158,11,.55));transition:transform .3s linear}
+.star-face{position:absolute;inset:0;display:block;pointer-events:none}
+.star-face .eye{position:absolute;top:44%;width:6px;height:9px;border-radius:99px;background:#2b2150;
+  animation:blink 4.2s infinite}
+.star-face .eye:first-child{left:36%}
+.star-face .eye:nth-child(2){right:36%}
+.star-face .smile{position:absolute;left:50%;top:52%;width:18px;height:10px;
+  border:3px solid #2b2150;border-top:0;border-left-color:transparent;border-right-color:transparent;
+  border-radius:0 0 99px 99px;transform:translateX(-50%)}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.timer-wrap.big .star-face .eye{width:8px;height:11px}
+.confetti{position:fixed;top:-16px;z-index:95;width:10px;height:14px;border-radius:3px;pointer-events:none;
+  animation:confettiFall 2.6s ease-in forwards}
+@keyframes confettiFall{to{transform:translateY(108vh) rotate(680deg);opacity:.85}}
+@media (prefers-reduced-motion:reduce){.float-star,#view-timer::before,#view-timer::after,.star-face .eye{animation:none}}

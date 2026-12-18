@@ -7,30 +7,30 @@ const $$ = s => [...document.querySelectorAll(s)];
 
 /* ---------- SVG icons (no emojis) ---------- */
 const ICON_PATHS = {
-  wind:'<path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M2 12h13a3 3 0 1 1-3 3"/><path d="M3 16h6a2.5 2.5 0 1 1-2.5 2.5"/>',
-  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>',
-  moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
-  bolt:'<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
-  home:'<path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
-  music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
-  layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
-  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  wind:'<path d="M3 8h8.5a2.8 2.8 0 1 0-2.8-2.8"/><path d="M2 12.5h13a3 3 0 1 1-3 3"/><path d="M4 17h5.5a2.3 2.3 0 1 1-2.3 2.3"/><circle cx="19" cy="6" r="1" fill="currentColor" stroke="none"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.2"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/>',
+  moon:'<path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/><path d="M18.5 4.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" fill="currentColor" stroke="none"/>',
+  bolt:'<path d="M13.2 2.5 4.8 13.6h5.4L8.8 21.5l8.4-11.1h-5.4z" fill="currentColor" stroke="none"/>',
+  home:'<path d="m3.5 10.8 8.5-7.3 8.5 7.3"/><path d="M5.5 9.8V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.8"/><path d="M9.8 21v-5.2a2.2 2.2 0 0 1 4.4 0V21"/>',
+  music:'<path d="M9.5 18.5v-13L21 3.5v12"/><circle cx="6.5" cy="18.5" r="3" fill="currentColor" stroke="none"/><circle cx="18" cy="15.5" r="3" fill="currentColor" stroke="none"/>',
+  layers:'<path d="m12 3.2 8.8 4.8L12 12.8 3.2 8z"/><path d="m4 13 8 4.4 8-4.4"/><path d="m4 17.2 8 4.4 8-4.4"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7.2V12l3.2 2"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>',
   play:'<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>',
   pause:'<rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/>',
   stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>',
   chev:'<path d="m9 5 7 7-7 7"/>',
-  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-  drop:'<path d="M12 3s6 6.6 6 11a6 6 0 1 1-12 0c0-4.4 6-11 6-11z"/>',
-  waves:'<path d="M2 8c2.5-2.6 5-2.6 7.5 0S14.5 10.6 17 8s3.6-2.2 5-.6"/><path d="M2 15c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.6-2.2 5-.6"/>',
-  flame:'<path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1-4 2 1.2 3.5 3.6 3.5 6.5A6.5 6.5 0 0 1 12 19a6.5 6.5 0 0 1-6.5-6.5C5.5 8 10 6 12 3z"/>',
-  leaf:'<path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 8-9 4-.8 8 0 8 0s-.5 5-2 8c-1.6 3.2-4 8-7 8z"/><path d="M4 21c4-6 8-10 12-12"/>',
-  bird:'<path d="M4 15c4 0 6-2 7-5l4-3-1 4c2 0 4 1 5 3-2 0-3 .5-4 1.5C14 19 10 21 6 20l-2 2 1-4c-1-.5-1.5-1.5-1-3z"/><circle cx="14" cy="9" r=".8" fill="currentColor"/>',
-  star:'<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/>',
+  sun:'<circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>',
+  drop:'<path d="M12 3.2s6.2 6.7 6.2 11a6.2 6.2 0 1 1-12.4 0c0-4.3 6.2-11 6.2-11z"/><circle cx="9.6" cy="14.6" r="1.5" fill="currentColor" stroke="none" opacity=".55"/>',
+  waves:'<path d="M2.5 8.5c2.4-2.7 4.8-2.7 7.2 0s4.8 2.7 7.2 0 3.4-2.2 4.6-.8"/><path d="M2.5 15.5c2.4-2.7 4.8-2.7 7.2 0s4.8 2.7 7.2 0 3.4-2.2 4.6-.8"/><circle cx="19.5" cy="5" r="1" fill="currentColor" stroke="none"/>',
+  flame:'<path d="M12 2.8c.9 3.1-2.1 4.6-2.1 7.2a4.1 4.1 0 0 0 8.2 0c0-1.5-.5-2.6-1.1-4.1 2.1 1.3 3.6 3.8 3.6 6.7A6.6 6.6 0 0 1 12 19.4a6.6 6.6 0 0 1-6.6-6.8C5.4 8.2 10 6.1 12 2.8z"/><path d="M12 21.2a3.4 3.4 0 0 1-3.4-3.4c0-1.9 1.6-2.9 3.4-4.6 1.8 1.7 3.4 2.7 3.4 4.6A3.4 3.4 0 0 1 12 21.2z" fill="currentColor" stroke="none" opacity=".5"/>',
+  leaf:'<path d="M11 20.5A7 7 0 0 1 4 13.5C4 9.5 8 5.5 13 4.5c3.8-.8 7 .2 7 .2s-.4 4.8-2 7.8c-1.6 3.1-4 8-7 8z"/><path d="M4.5 21c3.8-5.8 7.8-9.8 11.5-11.8"/>',
+  bird:'<path d="M4 15.5c4.2 0 6.3-2.1 7.4-5.2L15.6 7l-1 4.2c2.1 0 4.2 1.1 5.3 3.2-2.1 0-3.2.5-4.2 1.6C14.6 19.4 10.4 21.5 6.3 20.5L4.2 22.6l1-4.2C4.1 17.9 3.6 16.8 4 15.5z"/><circle cx="14.2" cy="9.4" r=".9" fill="currentColor" stroke="none"/>',
+  star:'<path d="m12 3.2 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.6l-5.2 2.8 1-5.9L3.5 9.4l5.9-.8z" fill="currentColor" stroke="none"/>',
   share:'<path d="M12 3v13"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>',
-  heart:'<path d="M19.8 5.1a5 5 0 0 0-7.1 0l-.7.7-.7-.7a5 5 0 1 0-7.1 7.1l7.8 7.8 7.8-7.8a5 5 0 0 0 0-7.1z"/>',
+  heart:'<path d="M19.8 5.1a5 5 0 0 0-7.1 0l-.7.7-.7-.7a5 5 0 1 0-7.1 7.1l7.8 7.8 7.8-7.8a5 5 0 0 0 0-7.1z" fill="currentColor" stroke="none"/>',
   trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
-  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
-  dumbbell:'<path d="M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10"/>',
+  book:'<path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h13V3.5H7A2.5 2.5 0 0 0 4.5 6z"/><path d="M4.5 19.5A2.5 2.5 0 0 0 7 22h13v-5"/><path d="M15.5 8.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor" stroke="none"/>',
+  dumbbell:'<path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/>',
   check:'<path d="m5 13 4 4L19 7"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   back:'<path d="m15 5-7 7 7 7"/>',
@@ -115,13 +115,13 @@ const byId = Object.fromEntries(SOUNDS.map(s => [s.id, s]));
 const CATS = ['All','Calm','Focus','Sleep','Energy','Nature','Music'];
 
 const MODES = [
-  {id:'calm', name:'Calm down', sub:'Slow your mind', icon:'wind', bg:'var(--purple-soft)', color:'#6d5df6',
+  {id:'calm', name:'Calm down', sub:'Slow your mind', icon:'wind', bg:'linear-gradient(135deg,#a5b4fc,#8b7cf6)', color:'#fff',
    mix:[['calm-rain',0.7],['calm-pad',0.45]]},
-  {id:'focus', name:'Focus', sub:'One thing at a time', icon:'target', bg:'var(--blue-soft)', color:'#3b82c4',
+  {id:'focus', name:'Focus', sub:'One thing at a time', icon:'target', bg:'linear-gradient(135deg,#7dd3fc,#3b82c4)', color:'#fff',
    mix:[['brown-noise',0.75],['focus-pad',0.4]]},
-  {id:'moving', name:'Get Moving', sub:'Energy to move your body', icon:'bolt', bg:'var(--amber-soft)', color:'#d97706',
+  {id:'moving', name:'Get Moving', sub:'Energy to move your body', icon:'bolt', bg:'linear-gradient(135deg,#fcd34d,#f97316)', color:'#fff',
    mix:[['workout-128',0.9]]},
-  {id:'sleep', name:'Sleep', sub:'Wind down gently', icon:'moon', bg:'var(--purple-soft)', color:'#6d5df6',
+  {id:'sleep', name:'Sleep', sub:'Wind down gently', icon:'moon', bg:'linear-gradient(135deg,#c4b5fd,#6d5df6)', color:'#fff',
    mix:[['sleep-rain',0.65],['moon-pad',0.4]]},
 ];
 const PRESETS = [
@@ -686,6 +686,7 @@ function togglePauseAll(){
 }
 
 /* ---------- Rendering ---------- */
+const CAT_GRAD = {Calm:'linear-gradient(135deg,#a5b4fc,#8b7cf6)',Focus:'linear-gradient(135deg,#7dd3fc,#3b82c4)',Sleep:'linear-gradient(135deg,#c4b5fd,#6d5df6)',Energy:'linear-gradient(135deg,#fcd34d,#f97316)',Nature:'linear-gradient(135deg,#6ee7b7,#10b981)',Music:'linear-gradient(135deg,#f9a8d4,#e879f9)'};
 const CAT_BG = {Calm:'var(--purple-soft)', Focus:'var(--blue-soft)', Sleep:'var(--purple-soft)',
   Energy:'var(--amber-soft)', Nature:'var(--green-soft)', Music:'var(--pink-soft)'};
 const CAT_COLOR = {Calm:'#6d5df6', Focus:'#3b82c4', Sleep:'#6d5df6', Energy:'#d97706', Nature:'#16a34a', Music:'#c65d9e'};
@@ -706,7 +707,7 @@ function renderModes(){
 function soundRow(s){
   const on = state.layers.has(s.id);
   return `<div class="row sound-row ${on ? 'active' : ''}" data-row="${s.id}" role="button" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${s.name}">
-    <span class="ic" style="background:${CAT_BG[s.cat]};color:${CAT_COLOR[s.cat]}">${icon(s.icon)}</span>
+    <span class="ic" style="background:${CAT_GRAD[s.cat]};color:#fff">${icon(s.icon)}</span>
     <span><b>${s.name}</b><span class="desc">${s.desc}</span></span>
     <span class="spacer"></span>
     <span class="check">${icon(on ? 'check' : 'plus')}</span>
@@ -730,7 +731,7 @@ function bindSoundRows(root){
 function mixRow([id, v], savedIdx){
   const s = byId[id]; if (!s) return '';
   return `<div class="row sound-row active mix-row">
-    <span class="ic" style="background:${CAT_BG[s.cat]};color:${CAT_COLOR[s.cat]}">${icon(s.icon)}</span>
+    <span class="ic" style="background:${CAT_GRAD[s.cat]};color:#fff">${icon(s.icon)}</span>
     <span><b>${s.name}</b><span class="desc">${s.cat}</span></span>
     <span class="spacer"></span>
     <button type="button" class="row-play" data-toggle="${id}" aria-label="Stop ${s.name}">${icon('pause')}</button>
@@ -926,6 +927,14 @@ function renderTimer(){
   if (fr) fr.style.strokeDashoffset = String(779 * (1 - (timer.total ? timer.left/timer.total : 0)));
   const fb = $('#timerBtnFull');
   if (fb) fb.textContent = timer.running ? 'Pause' : (timer.left < timer.total && timer.left > 0 ? 'Resume' : 'Start');
+  // little star rides around the ring as time passes
+  const prog = timer.total ? 1 - timer.left / timer.total : 0;
+  [['#ringStar', 124], ['#ringStarFull', 124]].forEach(([sel]) => {
+    const el = $(sel); if (!el) return;
+    const wrap = el.parentElement, r = wrap.clientWidth * (124/280);
+    const a = -Math.PI/2 + prog * Math.PI * 2;
+    el.style.transform = `translate(${Math.cos(a)*r}px, ${Math.sin(a)*r}px) rotate(${prog*360}deg)`;
+  });
   const taskEl = $('#timerFullTask');
   if (taskEl) taskEl.textContent = $('#taskInput').value.trim() || 'Focus';
   const frac = timer.total ? timer.left / timer.total : 0;
@@ -947,9 +956,21 @@ function chime(){
     o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 2);
   });
 }
+function confetti(){
+  const colors = ['#7dd3fc','#8b7cf6','#e879f9','#fbbf24','#34d399','#f9a8d4'];
+  for (let i = 0; i < 70; i++){
+    const c = document.createElement('span'); c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[i % colors.length];
+    c.style.animationDelay = (Math.random() * 0.7) + 's';
+    c.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3600);
+  }
+}
 function timerDone(){
   timer.running = false; timer.left = 0; clearInterval(timer.tick);
-  renderTimer(); chime();
+  renderTimer(); chime(); confetti();
   toast('Done. Nice work — that counted.');
   if ($('#fadeToggle').checked && state.layers.size && master){
     master.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 6);
