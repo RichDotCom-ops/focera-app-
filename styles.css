@@ -360,3 +360,34 @@ input[type=search],input[type=text]{padding:12px 14px;font-size:15px}
 #timerPresets .chip{flex:1;padding:9px 2px;font-size:14px;min-height:44px}
 #view-timer .lede{margin-bottom:8px}
 #taskInput{margin-bottom:12px}
+
+/* Center everything, no sideways drift */
+html,body{overflow-x:clip;width:100%}
+#app{width:100%}
+.view{width:100%}
+.timer-center{padding-top:0}
+#timerPresets,#taskInput,#timerBtn{width:100%}
+/* Star guide */
+#starGuide{position:fixed;right:16px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:45;
+  width:58px;height:58px;border:0;background:none;padding:0;cursor:pointer;
+  animation:guideBob 3.2s ease-in-out infinite}
+#starGuide img{width:100%;height:100%;border-radius:19px;display:block;
+  box-shadow:0 14px 30px rgba(109,93,246,.42);pointer-events:none}
+#starGuide .guide-badge{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(135deg,#fcd34d,#f97316);color:#fff;font-weight:800;font-size:13px;
+  display:grid;place-items:center;box-shadow:0 4px 10px rgba(249,115,22,.45)}
+@keyframes guideBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+body.has-mini #starGuide{bottom:calc(178px + env(safe-area-inset-bottom))}
+.tour-backdrop{position:fixed;inset:0;z-index:85;background:rgba(10,8,30,.42);
+  display:flex;align-items:flex-end;justify-content:center;padding:14px}
+.tour-card{width:min(480px,100%);background:var(--card);border-radius:26px;padding:20px;
+  box-shadow:0 24px 60px rgba(0,0,0,.28);animation:sheetUp .28s cubic-bezier(.2,.9,.3,1.1)}
+.tour-head{display:flex;gap:14px;align-items:center}
+.tour-star{width:54px;height:54px;border-radius:17px;flex:0 0 auto;
+  box-shadow:0 10px 24px rgba(109,93,246,.35);animation:guideBob 3s ease-in-out infinite}
+.tour-title{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.tour-text{color:var(--muted);line-height:1.5;margin:12px 0 4px;font-size:15.5px}
+.tour-dots{display:flex;gap:7px;justify-content:center;margin:14px 0 4px}
+.tour-dots span{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.tour-dots span.active{width:24px;border-radius:99px;background:var(--purple)}
+@media (prefers-reduced-motion:reduce){#starGuide,.tour-star{animation:none}}

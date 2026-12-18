@@ -825,6 +825,41 @@ function refreshMini(){
   $('#miniPlayer').classList.toggle('hidden', !showMini);
   document.body.classList.toggle('has-mini', showMini);
 }
+/* ---------- Star guide tour ---------- */
+const TOUR = [
+  {view:'home', title:"Hi Hassan, I'm your star", text:"I'll show you around Focera. It takes 20 seconds. Tap Next when you're ready."},
+  {view:'home', title:'Home — how does your mind feel?', text:'Tap Calm down, Focus, Get Moving, or Sleep. One tap and the sound starts. That is the whole idea.'},
+  {view:'sounds', title:'Sounds — layer anything', text:'60 sounds: rain, fire, wind, piano, guitar, trumpet. Tap to add, tap again to remove. They all play together.'},
+  {view:'mixes', title:'Mix — make it yours', text:'Adjust each volume here, save your mix with a name, and share it with a friend as a link.'},
+  {view:'timer', title:'Timer — one small step', text:'Pick minutes, write your task, press Start. It goes full screen, and confetti when you finish.'},
+  {view:'home', title:'Settings live top-right', text:'The gear on Home has dark mode and more. And tap me anytime you need help. You got this.'},
+];
+function startTour(){
+  let i = 0;
+  const old = $('#tourSheet'); if (old) old.remove();
+  const sheet = document.createElement('div');
+  sheet.id = 'tourSheet'; sheet.className = 'tour-backdrop';
+  document.body.appendChild(sheet);
+  const render = () => {
+    const step = TOUR[i];
+    showView(step.view);
+    sheet.innerHTML = `<div class="tour-card" role="dialog" aria-label="Star guide">
+      <div class="tour-head"><img src="icons/icon.svg" alt="" class="tour-star">
+        <div class="tour-title">${step.title}</div></div>
+      <p class="tour-text">${step.text}</p>
+      <div class="tour-dots">${TOUR.map((_, j) => `<span class="${j === i ? 'active' : ''}"></span>`).join('')}</div>
+      <button type="button" class="sheet-btn" id="tourNext">${i >= TOUR.length - 1 ? 'Got it' : 'Next'}</button>
+      ${i < TOUR.length - 1 ? '<button type="button" class="sheet-btn cancel" id="tourSkip">Skip tour</button>' : ''}
+    </div>`;
+    sheet.querySelector('#tourNext').onclick = () => {
+      if (i >= TOUR.length - 1) { sheet.remove(); showView('home'); toast('Anytime you need me, tap the star'); return; }
+      i++; render();
+    };
+    const skip = sheet.querySelector('#tourSkip');
+    if (skip) skip.onclick = () => sheet.remove();
+  };
+  render();
+}
 /* ---------- Settings ---------- */
 function openSettings(){
   const old = $('#settingsSheet'); if (old) old.remove();
@@ -1089,6 +1124,7 @@ function init(){
   }, 500);
   renderModes(); renderTimerPresets(); renderTimer(); refresh();
   initOnboarding(); openSharedMix();
+  $('#starGuide').onclick = startTour;
   $('#shareMix').innerHTML = icon('share') + '<span>Share my mix</span>';
   $('#shareMix').onclick = shareMix;
   $('#nowShare').innerHTML = icon('share') + '<span>Share</span>';
