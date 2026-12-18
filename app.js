@@ -1015,10 +1015,18 @@ function openSettings(){
   sheet.onclick = e => { if (e.target === sheet) sheet.remove(); };
 }
 /* ---------- Onboarding + share ---------- */
+let obPiano = null;
+function startObPiano(){
+  if (obPiano) return;
+  unlockAudio();
+  try { obPiano = new Layer(byId['soft-piano'], 0.22); } catch (e) { obPiano = null; }
+}
+function stopObPiano(){ if (obPiano){ obPiano.stop(0.9); obPiano = null; } }
 function initOnboarding(){
   $$('[data-ob-icon]').forEach(el => el.innerHTML = icon(el.dataset.obIcon));
   const ob = $('#onboarding'), pages = $('#obPages'), dots = $$('#obDots span'), next = $('#obNext');
-  const done = () => { localStorage.setItem('focera-onboarded','1'); ob.classList.add('hidden'); };
+  ob.addEventListener('pointerdown', startObPiano);
+  const done = () => { localStorage.setItem('focera-onboarded','1'); ob.classList.add('hidden'); stopObPiano(); };
   $('#obSkip').onclick = done;
   const pageIdx = () => Math.round(pages.scrollLeft / pages.clientWidth);
   pages.onscroll = () => {
