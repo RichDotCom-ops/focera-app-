@@ -174,13 +174,13 @@ const byId = Object.fromEntries(SOUNDS.map(s => [s.id, s]));
 const CATS = ['All','Calm','Focus','Sleep','Energy','Nature','Music'];
 
 const MODES = [
-  {id:'calm', name:'Calm down', sub:'Slow your mind', icon:'wind', bg:'var(--purple-soft)', color:'#fff', grad:'linear-gradient(135deg,#dcbd93,#b07d45)',
+  {id:'calm', name:'Calm down', sub:'Slow your mind', icon:'wind', bg:'#cfc9ec', color:'#211d19', grad:'rgba(255,255,255,.8)',
    mix:[['calm-rain',0.7],['calm-pad',0.45]]},
-  {id:'focus', name:'Focus', sub:'One thing at a time', icon:'target', bg:'var(--blue-soft)', color:'#fff', grad:'linear-gradient(135deg,#c99a5e,#7a5230)',
+  {id:'focus', name:'Focus', sub:'One thing at a time', icon:'target', bg:'#f5d67a', color:'#211d19', grad:'rgba(255,255,255,.8)',
    mix:[['brown-noise',0.75],['focus-pad',0.4]]},
-  {id:'moving', name:'Get Moving', sub:'Energy to move your body', icon:'bolt', bg:'var(--amber-soft)', color:'#fff', grad:'linear-gradient(135deg,#fcd34d,#f97316)',
+  {id:'moving', name:'Get Moving', sub:'Energy to move your body', icon:'bolt', bg:'#b3c69c', color:'#211d19', grad:'rgba(255,255,255,.8)',
    mix:[['workout-128',0.9]]},
-  {id:'sleep', name:'Sleep', sub:'Wind down gently', icon:'moon', bg:'var(--pink-soft)', color:'#fff', grad:'linear-gradient(135deg,#a97c50,#4e342e)',
+  {id:'sleep', name:'Sleep', sub:'Wind down gently', icon:'moon', bg:'#f6ddd2', color:'#211d19', grad:'rgba(255,255,255,.8)',
    mix:[['sleep-rain',0.65],['moon-pad',0.4]]},
 ];
 const PRESETS = [
@@ -874,7 +874,7 @@ function togglePauseAll(){
 }
 
 /* ---------- Rendering ---------- */
-const CAT_GRAD = {Calm:'linear-gradient(135deg,#dcbd93,#b07d45)',Focus:'linear-gradient(135deg,#c99a5e,#7a5230)',Sleep:'linear-gradient(135deg,#a97c50,#4e342e)',Energy:'linear-gradient(135deg,#eec27a,#c07f2a)',Nature:'linear-gradient(135deg,#c2b280,#7a6c35)',Music:'linear-gradient(135deg,#d9a05b,#8d5a2b)'};
+const CAT_GRAD = {Calm:'#cfc9ec',Focus:'#f5d67a',Sleep:'#f6ddd2',Energy:'#f2b880',Nature:'#b3c69c',Music:'#b9cfe0'};
 const CAT_BG = {Calm:'var(--purple-soft)', Focus:'var(--blue-soft)', Sleep:'var(--purple-soft)',
   Energy:'var(--amber-soft)', Nature:'var(--green-soft)', Music:'var(--pink-soft)'};
 const CAT_COLOR = {Calm:'#a9743f', Focus:'#7a5230', Sleep:'#5d4037', Energy:'#b97f26', Nature:'#7a6c35', Music:'#9a6a30'};
@@ -895,7 +895,7 @@ function renderModes(){
 function soundRow(s){
   const on = state.layers.has(s.id);
   return `<div class="row sound-row ${on ? 'active' : ''}" data-row="${s.id}" role="button" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${s.name}">
-    <span class="ic" style="background:${CAT_GRAD[s.cat]};color:#fff">${icon(s.icon)}</span>
+    <span class="ic" style="background:${CAT_GRAD[s.cat]};color:#211d19">${icon(s.icon)}</span>
     <span><b>${s.name}</b><span class="desc">${s.desc}</span></span>
     <span class="spacer"></span>
     <span class="check">${icon(on ? 'check' : 'plus')}</span>
@@ -919,7 +919,7 @@ function bindSoundRows(root){
 function mixRow([id, v], savedIdx){
   const s = byId[id]; if (!s) return '';
   return `<div class="row sound-row active mix-row">
-    <span class="ic" style="background:${CAT_GRAD[s.cat]};color:#fff">${icon(s.icon)}</span>
+    <span class="ic" style="background:${CAT_GRAD[s.cat]};color:#211d19">${icon(s.icon)}</span>
     <span><b>${s.name}</b><span class="desc">${s.cat}</span></span>
     <span class="spacer"></span>
     <button type="button" class="row-play" data-toggle="${id}" aria-label="Stop ${s.name}">${icon('pause')}</button>
@@ -1056,22 +1056,22 @@ function openSettings(){
   sheet.innerHTML = `<div class="sheet" role="dialog" aria-label="Settings">
     <div class="sheet-title">Settings</div>
     <label class="set-row">
-      <span class="set-ic" style="background:linear-gradient(135deg,#a97c50,#4e342e)">${icon('moon')}</span>
+      <span class="set-ic" style="background:#f6ddd2;color:#211d19">${icon('moon')}</span>
       <span class="set-txt"><b>Dark mode</b><span>Easy on the eyes at night</span></span>
       <span class="ios-switch"><input type="checkbox" id="setDark" ${dark ? 'checked' : ''}><span class="track"><span class="thumb"></span></span></span>
     </label>
     <button type="button" class="set-row set-btn" id="setReplay">
-      <span class="set-ic" style="background:linear-gradient(135deg,#c99a5e,#7a5230)">${icon('replay')}</span>
+      <span class="set-ic" style="background:#cfc9ec;color:#211d19">${icon('replay')}</span>
       <span class="set-txt"><b>Replay welcome screens</b><span>See the intro and tour again</span></span>
       <span class="set-chev">${icon('chev')}</span>
     </button>
     <button type="button" class="set-row set-btn" id="setTour">
-      <span class="set-ic" style="background:linear-gradient(135deg,#eec27a,#c07f2a)">${icon('sparkle')}</span>
+      <span class="set-ic" style="background:#f5d67a;color:#211d19">${icon('sparkle')}</span>
       <span class="set-txt"><b>Help — show me around</b><span>A 20-second tour of the app</span></span>
       <span class="set-chev">${icon('chev')}</span>
     </button>
     <button type="button" class="set-row set-btn" id="setShare">
-      <span class="set-ic" style="background:linear-gradient(135deg,#d9a05b,#8d5a2b)">${icon('share')}</span>
+      <span class="set-ic" style="background:#b9cfe0;color:#211d19">${icon('share')}</span>
       <span class="set-txt"><b>Share Focera</b><span>Send it to a friend who needs calm</span></span>
       <span class="set-chev">${icon('chev')}</span>
     </button>
@@ -1240,7 +1240,7 @@ function chime(){
   });
 }
 function confetti(){
-  const colors = ['#eec27a','#c99a5e','#a9743f','#d9a05b','#8a5a2b','#f3d492'];
+  const colors = ['#cfc9ec','#f5d67a','#b3c69c','#f6ddd2','#211d19','#b9cfe0'];
   for (let i = 0; i < 70; i++){
     const c = document.createElement('span'); c.className = 'confetti';
     c.style.left = Math.random() * 100 + 'vw';
