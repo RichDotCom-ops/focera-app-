@@ -981,6 +981,7 @@ function openStartPicker(){
     <button type="button" class="sheet-btn cancel" id="startClose">Done</button>
   </div>`;
   document.body.appendChild(sheet);
+  sheet.querySelector('.sheet').scrollTop = 0;
   sheet.querySelectorAll('[data-start-sound]').forEach(b => b.onclick = () => {
     setStart({type: 'sound', id: b.dataset.startSound});
     sheet.remove(); toast('Start sound: ' + byId[b.dataset.startSound].name);
@@ -1055,6 +1056,7 @@ function openPremium(){
     <button type="button" class="sheet-btn cancel" id="premClose">Done</button>
   </div>`;
   document.body.appendChild(sheet);
+  sheet.querySelector('.sheet').scrollTop = 0;
   sheet.querySelectorAll('[data-prem-soon]').forEach(b => b.onclick = () =>
     toast('Premium launches with the iPhone app — coming soon'));
   sheet.querySelector('#premClose').onclick = () => sheet.remove();
@@ -1258,6 +1260,7 @@ function openSettings(){
     <button type="button" class="sheet-btn cancel" id="setClose">Done</button>
   </div>`;
   document.body.appendChild(sheet);
+  sheet.querySelector('.sheet').scrollTop = 0;
   sheet.querySelector('#setPremium').onclick = () => { sheet.remove(); openPremium(); };
   sheet.querySelector('#setStart').onclick = () => { sheet.remove(); openStartPicker(); };
   sheet.querySelector('#setDark').onchange = e => {
@@ -1348,6 +1351,7 @@ function openSharedMix(){
     <button type="button" class="sheet-btn cancel" id="sharedSkip">Not now</button>
   </div>`;
   document.body.appendChild(sheet);
+  sheet.querySelector('.sheet').scrollTop = 0;
   sheet.querySelector('#sharedPlay').onclick = () => { sheet.remove(); playMix(mix, name); showView('player'); };
   sheet.querySelector('#sharedSkip').onclick = () => sheet.remove();
 }
@@ -1365,6 +1369,7 @@ function openSleepTimer(){
     <button type="button" class="sheet-btn cancel" data-sleep="-1">Cancel</button>
   </div>`;
   document.body.appendChild(sheet);
+  sheet.querySelector('.sheet').scrollTop = 0;
   sheet.onclick = e => {
     const b = e.target.closest('[data-sleep]');
     if (!b && e.target !== sheet) return;

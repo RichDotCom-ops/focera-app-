@@ -238,8 +238,10 @@ body.dark #timerBtn{background:linear-gradient(135deg,#8b7cf6,#c084fc)}
 
 /* iOS action sheet */
 .sheet-backdrop{position:fixed;inset:0;z-index:80;background:rgba(10,8,30,.38);
-  display:flex;align-items:flex-end;justify-content:center;padding:14px}
-.sheet{width:min(480px,100%);background:var(--card);border-radius:26px;padding:20px 16px 14px;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+.sheet{width:min(480px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;
+  background:var(--card);border-radius:26px;padding:20px 16px 14px;
   box-shadow:0 24px 60px rgba(0,0,0,.25);animation:sheetUp .28s cubic-bezier(.2,.9,.3,1.1)}
 @keyframes sheetUp{from{transform:translateY(36px);opacity:0}to{transform:none;opacity:1}}
 .sheet-title{font-size:20px;font-weight:800;text-align:center}
@@ -398,8 +400,10 @@ html,body{overflow-x:clip;width:100%}
 @keyframes guideBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(4deg)}}
 body.has-mini #starGuide{bottom:calc(178px + env(safe-area-inset-bottom))}
 .tour-backdrop{position:fixed;inset:0;z-index:85;background:rgba(10,8,30,.42);
-  display:flex;align-items:flex-end;justify-content:center;padding:14px}
-.tour-card{width:min(480px,100%);background:var(--card);border-radius:26px;padding:20px;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+.tour-card{width:min(480px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;
+  background:var(--card);border-radius:26px;padding:20px;
   box-shadow:0 24px 60px rgba(0,0,0,.28);animation:sheetUp .28s cubic-bezier(.2,.9,.3,1.1)}
 .tour-head{display:flex;gap:14px;align-items:center}
 .tour-star{width:54px;height:54px;border-radius:17px;flex:0 0 auto;
