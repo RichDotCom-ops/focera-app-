@@ -1345,6 +1345,8 @@ function init(){
     timer.running = false; clearInterval(timer.tick); timer.left = timer.total; renderTimer();
   };
   $('#taskInput').oninput = renderTimer;
+  $('#taskIc').innerHTML = icon('book');
+  document.querySelector('.task-chev').innerHTML = icon('chev');
   $('#search').oninput = e => { state.query = e.target.value.trim().toLowerCase(); renderSounds(); };
   $('#saveMix').onclick = () => {
     const ids = activeIds();

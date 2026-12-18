@@ -136,7 +136,7 @@
       <div class="home-head"><h1 class="large-title" style="margin:0">Focus</h1><button type="button" class="icon-btn set-gear" aria-label="Settings"></button></div>
       <p class="lede">One small step at a time.</p>
       <div class="timer-wrap">
-        <span class="float-star s1"></span><span class="float-star s2"></span>
+        <span class="orbit o1"></span><span class="orbit o2"></span><span class="float-star s1"></span><span class="float-star s2"></span>
         <span class="float-star s3"></span><span class="float-star s4"></span>
         <span class="float-star s5"></span><span class="ring-star" id="ringStar"></span>
         <svg viewBox="0 0 280 280" class="timer-ring">
@@ -151,11 +151,11 @@
         </svg>
         <div class="timer-center">
           <div id="timerText">25:00</div>
-          <div class="muted" id="timerSub">until your break</div>
+          <div class="muted" id="timerSub">until your break</div><div class="disc-sparkle"></div>
         </div>
       </div>
       <div id="timerPresets" class="segmented center"></div>
-      <input id="taskInput" type="text" placeholder="Study for exam" maxlength="60" aria-label="Task">
+      <div class="task-wrap"><span class="task-ic" id="taskIc"></span><input id="taskInput" type="text" placeholder="Study for exam" maxlength="60" aria-label="Task"><span class="task-chev"></span></div>
       <button type="button" id="timerBtn" class="primary-btn big">Start</button>
       <button type="button" id="timerReset" class="ghost-btn">Reset</button>
       <label class="toggle-row">
@@ -170,7 +170,7 @@
     <button type="button" id="timerExit" class="icon-btn timer-exit" aria-label="Exit full screen"></button>
     <div class="timer-full-task" id="timerFullTask">Focus</div>
     <div class="timer-wrap big">
-      <span class="float-star s1"></span><span class="float-star s2"></span>
+      <span class="orbit o1"></span><span class="orbit o2"></span><span class="float-star s1"></span><span class="float-star s2"></span>
       <span class="float-star s3"></span><span class="float-star s4"></span>
       <span class="float-star s5"></span><span class="ring-star" id="ringStarFull"></span>
       <svg viewBox="0 0 280 280" class="timer-ring">
@@ -179,7 +179,7 @@
       </svg>
       <div class="timer-center">
         <div id="timerTextFull">25:00</div>
-        <div class="muted">One small step at a time</div>
+        <div class="muted">One small step at a time</div><div class="disc-sparkle"></div>
       </div>
     </div>
     <div class="timer-full-controls">
