@@ -869,7 +869,7 @@ function renderMixes(){
   });
   $('#presetMixes').innerHTML = PRESETS.map((m, i) => `
     <div class="row">
-      <span class="ic" style="background:var(--blue-soft);color:#3b82c4">${icon('sparkle')}</span>
+      <span class="ic" style="background:var(--amber-soft);color:#8a5a2b">${icon('sparkle')}</span>
       <span><b>${m.name}</b><span class="desc">${m.desc}</span></span>
       <span class="spacer"></span>
       <button class="row-play off" data-preset="${i}" aria-label="Play ${m.name}">${icon('play')}</button>
@@ -1252,6 +1252,16 @@ function init(){
     timer.running = false; clearInterval(timer.tick); timer.left = timer.total; renderTimer();
   };
   $('#taskInput').oninput = renderTimer;
+  $('#search').oninput = e => { state.query = e.target.value.trim().toLowerCase(); renderSounds(); };
+  $('#saveMix').onclick = () => {
+    const ids = activeIds();
+    if (!ids.length){ toast('Add a sound first, then save'); return; }
+    const name = $('#mixName').value.trim() || 'My mix';
+    state.saved.unshift({name, mix: ids.map(id => [id, volOf(id)])});
+    localStorage.setItem('focera-saved', JSON.stringify(state.saved));
+    $('#mixName').value = '';
+    renderMixes(); toast('Saved "' + name + '"');
+  };
   // breathing cue synced to 8s star animation
   setInterval(() => {
     const c = $('#breatheCue'); if (!c) return;
