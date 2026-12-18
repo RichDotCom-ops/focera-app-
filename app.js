@@ -39,7 +39,6 @@ const ICON_PATHS = {
   close:'<path d="M6 6l12 12M18 6L6 18"/>',
   expand:'<path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/>',
   sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/>',
-  crown:'<path d="m3 8.5 4.7 3.6L12 5.5l4.3 6.6L21 8.5 19.5 18h-15z"/><path d="M5.5 21h13"/>'
 };
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] || ICON_PATHS.music}</svg>`;
 
@@ -996,72 +995,6 @@ function openStartPicker(){
   sheet.querySelector('#startClose').onclick = () => sheet.remove();
   sheet.onclick = e => { if (e.target === sheet) sheet.remove(); };
 }
-/* ---------- Focera Premium (display-only — payments launch with the iPhone app) ---------- */
-function renderPremiumCard(){
-  const el = $('#premiumCard'); if (!el) return;
-  el.innerHTML = `<button type="button" class="start-card prem-card" id="premCardBtn">
-    <span class="ic">${icon('crown')}</span>
-    <span class="start-txt"><span class="start-eyebrow">Focera Premium</span><b>Every sound, every mix</b><span class="sub">All 110 sounds, unlimited mixes, both timers</span></span>
-    <span class="prem-see">See plans</span>
-  </button>`;
-  el.querySelector('#premCardBtn').onclick = openPremium;
-}
-function openPremium(){
-  const old = $('#premiumSheet'); if (old) old.remove();
-  const sheet = document.createElement('div');
-  sheet.id = 'premiumSheet'; sheet.className = 'sheet-backdrop';
-  sheet.innerHTML = `<div class="sheet" role="dialog" aria-label="Focera Premium">
-    <div class="prem-head">
-      <span class="prem-crown">${icon('crown')}</span>
-      <div class="sheet-title">Focera Premium</div>
-    </div>
-    <div class="prem-scroll">
-      <h3 class="prem-headline">Everything, unlocked.</h3>
-      <p class="prem-sub">Every sound, every mix, no limits. Cancel anytime.</p>
-      <div class="prem-free">
-        <b>Free, forever</b>
-        <p>Calm Down mode and a starter set of sounds — no card, no catch.</p>
-      </div>
-      <div class="prem-plus">
-        <b>Premium adds</b>
-        <div class="prem-li">${icon('check')}<span>All 110 sounds</span></div>
-        <div class="prem-li">${icon('check')}<span>Unlimited saved mixes</span></div>
-        <div class="prem-li">${icon('check')}<span>Share-my-mix links</span></div>
-        <div class="prem-li">${icon('check')}<span>Focus timer + sleep timer with fade</span></div>
-      </div>
-      <div class="prem-plans">
-        <div class="prem-plan" style="background:#b9cfe0">
-          <div class="prem-plan-top"><b>Monthly</b></div>
-          <div class="prem-price">$4.99<span> /mo</span></div>
-          <p class="prem-note">Billed monthly. Cancel anytime.</p>
-          <button type="button" class="prem-btn" data-prem-soon>Coming soon</button>
-        </div>
-        <div class="prem-plan best" style="background:#cfc9ec">
-          <span class="prem-tag">Best value</span>
-          <div class="prem-plan-top"><b>Yearly</b></div>
-          <div class="prem-price">$29.99<span> /yr</span></div>
-          <p class="prem-note">~$2.50 a month, billed once a year.</p>
-          <button type="button" class="prem-btn" data-prem-soon>Coming soon</button>
-        </div>
-        <div class="prem-plan" style="background:#f5d67a">
-          <div class="prem-plan-top"><b>Lifetime</b></div>
-          <div class="prem-price">$79.99</div>
-          <p class="prem-note">One payment, yours forever.</p>
-          <button type="button" class="prem-btn" data-prem-soon>Coming soon</button>
-        </div>
-      </div>
-      <p class="prem-foot">No streaks. No scores. Just sound.</p>
-      <p class="muted center small" style="margin:4px 0 2px">Prices in USD. Premium launches with the iPhone app.</p>
-    </div>
-    <button type="button" class="sheet-btn cancel" id="premClose">Done</button>
-  </div>`;
-  document.body.appendChild(sheet);
-  sheet.querySelector('.sheet').scrollTop = 0;
-  sheet.querySelectorAll('[data-prem-soon]').forEach(b => b.onclick = () =>
-    toast('Premium launches with the iPhone app — coming soon'));
-  sheet.querySelector('#premClose').onclick = () => sheet.remove();
-  sheet.onclick = e => { if (e.target === sheet) sheet.remove(); };
-}
 function soundRow(s){
   const on = state.layers.has(s.id);
   return `<div class="row sound-row ${on ? 'active' : ''}" data-row="${s.id}" role="button" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${s.name}">
@@ -1149,7 +1082,7 @@ function renderMixes(){
 function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 function refresh(){
-  renderSounds(); renderMixes(); renderStart(); renderPremiumCard();
+  renderSounds(); renderMixes(); renderStart();
   const ids = activeIds(), playing = ids.length && !state.paused;
   const showMini = !!ids.length && state.view !== 'player';
   $('#miniPlayer').classList.toggle('hidden', !showMini);
@@ -1231,11 +1164,6 @@ function openSettings(){
       <span class="set-txt"><b>Dark mode</b><span>Easy on the eyes at night</span></span>
       <span class="ios-switch"><input type="checkbox" id="setDark" ${dark ? 'checked' : ''}><span class="track"><span class="thumb"></span></span></span>
     </label>
-    <button type="button" class="set-row set-btn" id="setPremium">
-      <span class="set-ic" style="background:#f5d67a;color:#211d19">${icon('crown')}</span>
-      <span class="set-txt"><b>Focera Premium</b><span>Every sound, every mix — see plans</span></span>
-      <span class="set-chev">${icon('chev')}</span>
-    </button>
     <button type="button" class="set-row set-btn" id="setStart">
       <span class="set-ic" style="background:#b9cfe0;color:#211d19">${icon('play')}</span>
       <span class="set-txt"><b>My start sound</b><span>${startChoice() && state.start ? 'Start: ' + escapeHtml(startChoice().label) : 'Pick what the Home play button starts'}</span></span>
@@ -1261,7 +1189,6 @@ function openSettings(){
   </div>`;
   document.body.appendChild(sheet);
   sheet.querySelector('.sheet').scrollTop = 0;
-  sheet.querySelector('#setPremium').onclick = () => { sheet.remove(); openPremium(); };
   sheet.querySelector('#setStart').onclick = () => { sheet.remove(); openStartPicker(); };
   sheet.querySelector('#setDark').onchange = e => {
     document.body.classList.toggle('dark', e.target.checked);
