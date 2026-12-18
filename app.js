@@ -1,6 +1,6 @@
 'use strict';
 /* Focera — calm-down button for a loud ADHD brain.
-   All 60 sounds are generated live with WebAudio: no audio files, works offline,
+   All 110 sounds are generated live with WebAudio: no audio files, works offline,
    every sound can layer with every other sound. */
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -112,6 +112,63 @@ const SOUNDS = [
   N('celestial-pad','Celestial Pad','Music','sparkle','pad',{root:261.63,slow:0.035},'Heavenly slow chords'),
   N('happy-plucks','Happy Plucks','Music','sun','arp',{notes:[523.25,587.33,659.25,783.99],step:0.55,wave:'triangle'},'Light and cheerful'),
   N('night-jazz','Warm Trumpet','Music','moon','trumpet',{root:233.08},'Soft late-night trumpet phrases'),
+  // --- 50 more (round 2) ---
+  // Calm +
+  N('cat-purr','Cat Purr','Calm','heart','purr',{freq:50,rate:22},'A cat purring on your chest'),
+  N('wind-chimes','Wind Chimes','Calm','sparkle','chimes',{},'Sporadic soft chimes in a breeze'),
+  N('tea-steam','Tea Steam','Calm','heart','noise',{kind:'white',filter:'bandpass',freq:3400,q:0.6},'Quiet steam from a fresh cup'),
+  N('tent-rain','Rain on Tent','Calm','drop','rain',{freq:720},'Rain drumming a canvas tent'),
+  N('underwater','Underwater','Calm','waves','noise',{kind:'pink',filter:'lowpass',freq:300,lfo:0.05,lfoDepth:0.8},'Deep muffled water world'),
+  N('whale-song','Whale Song','Calm','waves','chirp',{base:460,rate:0.14,noise:0.04},'Slow distant whale calls'),
+  N('tibetan-bells','Tibetan Bells','Calm','sparkle','bowl',{freq:392},'Slow temple bell tones'),
+  N('slow-heartbeat','Slow Heartbeat','Calm','heart','heartbeat',{cycle:1.3},'A calm resting heartbeat'),
+  N('hammock-breeze','Hammock Breeze','Calm','wind','wind',{freq:880},'Lazy afternoon air'),
+  // Focus +
+  N('coffee-shop','Coffee Shop','Focus','music','noise',{kind:'pink',filter:'bandpass',freq:850,q:0.3},'Warm cafe murmur, no words'),
+  N('train-ride','Train Ride','Focus','bolt','noise',{kind:'brown',filter:'lowpass',freq:480,lfo:0.5,lfoDepth:0.3},'Gentle rolling train sway'),
+  N('airplane-cabin','Airplane Cabin','Focus','wind','noise',{kind:'white',filter:'bandpass',freq:300,q:0.5},'Steady cabin hum at altitude'),
+  N('keyboard-typing','Keyboard Typing','Focus','book','crackle',{kind:'white',filter:'highpass',freq:1600},'Soft clicks that keep you typing'),
+  N('aquarium','Aquarium Bubbles','Focus','drop','noise',{kind:'pink',filter:'bandpass',freq:750,q:0.8,lfo:0.8,lfoDepth:0.6},'Bubbly tank water'),
+  N('city-rain','City Rain','Focus','drop','rain',{freq:1250},'Rain over streets and rooftops'),
+  N('vinyl-crackle','Vinyl Crackle','Focus','music','crackle',{kind:'brown',filter:'lowpass',freq:1300},'Warm record pops and dust'),
+  N('space-drone','Deep Space Drone','Focus','sparkle','drone',{freq:55,noise:0.08},'Vast empty-space hum'),
+  // Sleep +
+  N('night-crickets','Night Crickets','Sleep','moon','chirp',{base:4300,rate:0.9,noise:0.05},'Summer night crickets'),
+  N('distant-owl','Distant Owl','Sleep','moon','chirp',{base:340,rate:0.12,noise:0.03},'A far-off owl, now and then'),
+  N('snowfall','Snowfall','Sleep','wind','noise',{kind:'white',filter:'lowpass',freq:750,lfo:0.03,lfoDepth:0.4},'Near-silent falling snow'),
+  N('midnight-train','Midnight Train','Sleep','moon','noise',{kind:'brown',filter:'lowpass',freq:280,lfo:0.25,lfoDepth:0.5},'A train passing far away at night'),
+  N('lullaby-box','Lullaby Music Box','Sleep','star','arp',{notes:[1318.5,1568,1975.5,1568],step:1.25,wave:'sine',soft:1},'Tiny slow lullaby bells'),
+  N('ocean-cave','Ocean Cave','Sleep','waves','noise',{kind:'pink',filter:'lowpass',freq:380,lfo:0.06,lfoDepth:0.85},'Waves swelling inside a cave'),
+  N('ember-fire','Ember Fire','Sleep','flame','fire',{freq:360},'Low dying embers, soft pops'),
+  N('breathing-guide','Breathing Guide','Sleep','heart','pad',{root:98,slow:0.12},'Swells like slow breathing'),
+  N('rainy-cabin','Rainy Cabin','Sleep','drop','rain',{freq:580},'Rain on a cabin roof, cozy inside'),
+  N('moonlight-piano','Moonlight Piano','Sleep','music','piano',{root:196,slow:1.2},'Very slow low piano'),
+  // Energy +
+  N('jump-rope','Jump Rope 132','Energy','bolt','beat',{bpm:132,energy:0.9,style:'pop'},'Bouncy pop beat for rope work'),
+  N('cycling-145','Cycling Sprint 145','Energy','bolt','beat',{bpm:145,energy:1,style:'dnb'},'Fast breakbeat pedalling drive'),
+  N('stair-climb','Stair Climb 118','Energy','dumbbell','beat',{bpm:118,energy:0.9,style:'boxing'},'Punchy combo rhythm, step by step'),
+  N('zumba-130','Zumba Beat 130','Energy','music','beat',{bpm:130,energy:1,style:'edm'},'Big-room dance energy'),
+  N('battle-drums','Battle Drums 100','Energy','dumbbell','beat',{bpm:100,energy:1.1,style:'hiit'},'Slow heavy war-drum drive'),
+  N('sunrise-run','Sunrise Run 128','Energy','sun','beat',{bpm:128,energy:0.95,style:'run'},'Steady stride bass at dawn pace'),
+  N('core-crusher','Core Crusher 140','Energy','dumbbell','beat',{bpm:140,energy:1,style:'trap'},'Hard 808s for floor work'),
+  N('dance-cardio','Dance Cardio 120','Energy','heart','beat',{bpm:120,energy:0.85,chords:1,style:'pop'},'Feel-good pop chords to move to'),
+  // Nature +
+  N('desert-wind','Desert Wind','Nature','wind','wind',{freq:460},'Dry wind over open sand'),
+  N('jungle-rain','Jungle Rain','Nature','leaf','chirp',{base:1750,rate:0.3,noise:0.35},'Dense jungle rain and calls'),
+  N('creek-bubbles','Creek Bubbles','Nature','waves','noise',{kind:'white',filter:'bandpass',freq:1650,q:1,lfo:0.6,lfoDepth:0.5},'A little creek over stones'),
+  N('seagulls','Seagulls','Nature','bird','chirp',{base:1350,rate:0.35,noise:0.16},'Gulls crying over the shore'),
+  N('autumn-forest','Autumn Forest','Nature','leaf','wind',{freq:1750,leaves:1},'Dry leaves in October wind'),
+  N('cave-drips','Cave Drips','Nature','drop','crackle',{kind:'white',filter:'bandpass',freq:950,q:2},'Single drips echoing in a cave'),
+  N('meadow-stream','Meadow Stream','Nature','waves','noise',{kind:'white',filter:'bandpass',freq:900,q:0.6,lfo:0.2,lfoDepth:0.35},'Sunny stream through grass'),
+  // Music +
+  N('harp-gliss','Harp Gliss','Music','sparkle','arp',{notes:[523.25,587.33,659.25,783.99,880,1046.5],step:0.5,wave:'sine',soft:1},'Cascading harp notes'),
+  N('cello-drone','Cello Drone','Music','music','drone',{freq:65.41},'One deep cello-like tone'),
+  N('jazz-brushes','Jazz Brushes','Music','moon','beat',{bpm:95,energy:0.4,chords:1,style:'lofi'},'Slow brushed groove, late night'),
+  N('church-organ','Church Organ','Music','sparkle','pad',{root:87.31,slow:0.03},'Deep still organ chords'),
+  N('kalimba','Kalimba','Music','sun','arp',{notes:[523.25,659.25,783.99,1046.5,783.99],step:0.8,wave:'triangle',soft:1},'Warm thumb-piano melody'),
+  N('vinyl-piano','Vinyl Piano','Music','music','piano',{root:220,slow:0.9},'Low dusty piano, record feel'),
+  N('string-pad','String Pad','Music','heart','pad',{root:146.83,slow:0.05},'Slow string ensemble wash'),
+  N('muted-trumpet','Muted Trumpet','Music','moon','trumpet',{root:174.61},'Even softer, deeper trumpet'),
 ];
 const byId = Object.fromEntries(SOUNDS.map(s => [s.id, s]));
 const CATS = ['All','Calm','Focus','Sleep','Energy','Nature','Music'];
@@ -270,6 +327,34 @@ class Layer {
       };
       play();
       this.timers.push(setInterval(play, (p.step || 1) * 1000));
+    }
+    if (type === 'purr'){
+      const g = ctx.createGain(); g.gain.value = 0.5; g.connect(this.gain);
+      [1, 2].forEach((r, i) => { const o = ctx.createOscillator(); o.type = 'sine';
+        o.frequency.value = (p.freq || 50) * r; const og = ctx.createGain(); og.gain.value = i ? 0.25 : 0.8;
+        o.connect(og); og.connect(g); o.start(); this.nodes.push(o, og); });
+      this.lfo(p.rate || 22, 0.3, g.gain, 0.5);
+    }
+    if (type === 'chimes'){
+      const notes = p.notes || [1567.98, 1760, 2093, 2349.32, 2637.02];
+      const strike = () => { if (this.stopped) return;
+        const n = notes[Math.floor(Math.random() * notes.length)];
+        this.pluck(n, 'sine', 0.11, 6); this.pluck(n * 2.76, 'sine', 0.03, 3);
+        this.timers.push(setTimeout(strike, 1400 + Math.random() * 2800));
+      };
+      strike();
+    }
+    if (type === 'heartbeat'){
+      const thump = (t0, amp) => { const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(64, t0);
+        o.frequency.exponentialRampToValueAtTime(38, t0 + 0.16);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(amp, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+        o.connect(g); g.connect(this.gain); o.start(t0); o.stop(t0 + 0.3); };
+      const cycle = () => { if (this.stopped) return; const t = ctx.currentTime + 0.05;
+        thump(t, 0.85); thump(t + 0.3, 0.5); };
+      cycle();
+      this.timers.push(setInterval(cycle, (p.cycle || 1.15) * 1000));
     }
     if (type === 'bowl'){
       const strike = () => { if (this.stopped) return;
@@ -931,7 +1016,7 @@ function refreshMini(){
 const TOUR = [
   {view:'home', title:"Hi Hassan, I'm your guide", text:"I'll show you around Focera. It takes 20 seconds. Tap Next when you're ready."},
   {view:'home', title:'Home — how does your mind feel?', text:'Tap Calm down, Focus, Get Moving, or Sleep. One tap and the sound starts. That is the whole idea.'},
-  {view:'sounds', title:'Sounds — layer anything', text:'60 sounds: rain, fire, wind, piano, guitar, trumpet. Tap to add, tap again to remove. They all play together.'},
+  {view:'sounds', title:'Sounds — layer anything', text:'110 sounds: rain, fire, wind, piano, guitar, trumpet. Tap to add, tap again to remove. They all play together.'},
   {view:'mixes', title:'Mix — make it yours', text:'Adjust each volume here, save your mix with a name, and share it with a friend as a link.'},
   {view:'timer', title:'Timer — one small step', text:'Pick minutes, write your task, press Start. It goes full screen, and confetti when you finish.'},
   {view:'home', title:'Settings live top-right', text:'The gear on Home has dark mode and more. And tap me anytime you need help. You got this.'},
@@ -990,7 +1075,7 @@ function openSettings(){
       <span class="set-txt"><b>Share Focera</b><span>Send it to a friend who needs calm</span></span>
       <span class="set-chev">${icon('chev')}</span>
     </button>
-    <p class="muted center small" style="margin:16px 0 4px">Focera — music that moves with your mind.<br>60 sounds, made for ADHD brains. No streaks, no scores.</p>
+    <p class="muted center small" style="margin:16px 0 4px">Focera — music that moves with your mind.<br>110 sounds, made for ADHD brains. No streaks, no scores.</p>
     <button type="button" class="sheet-btn cancel" id="setClose">Done</button>
   </div>`;
   document.body.appendChild(sheet);
