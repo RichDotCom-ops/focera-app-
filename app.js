@@ -64,7 +64,7 @@ const SOUNDS = [
   N('lofi-chords','Lo-Fi Piano','Focus','music','piano',{root:261.63,slow:0.8},'Dusty slow piano chords'),
   N('deep-work','Deep Work Drone','Focus','target','drone',{freq:98},'Low steady drone, zero surprises'),
   N('rain-window','Rain on Window','Focus','drop','rain',{freq:900},'Rain from inside a warm room'),
-  N('soft-percussion','Soft Percussion','Focus','music','beat',{bpm:72,energy:0.25},'Barely-there pulse to pace you'),
+  N('soft-percussion','Soft Percussion','Focus','music','beat',{bpm:72,energy:0.25,style:'soft'},'Barely-there pulse to pace you'),
   N('study-arp','Study Arp','Focus','book','arp',{notes:[329.63,392,493.88,587.33],step:0.9,wave:'sine'},'Gentle repeating pattern'),
   N('library-room','Library Room','Focus','book','noise',{kind:'brown',filter:'lowpass',freq:450},'Quiet room tone'),
   // Sleep
@@ -79,16 +79,16 @@ const SOUNDS = [
   N('starlight-pad','Starlight Pad','Sleep','star','pad',{root:220,slow:0.04},'High, airy, far away'),
   N('gentle-fan','Gentle Fan','Sleep','wind','noise',{kind:'white',filter:'bandpass',freq:420,q:0.4},'Bedroom fan, steady'),
   // Energy / workout
-  N('workout-128','Workout 128','Energy','dumbbell','beat',{bpm:128,energy:1},'Kick, hats, bass — move'),
-  N('run-140','Run 140','Energy','bolt','beat',{bpm:140,energy:1},'Running pace pulse'),
-  N('power-walk','Power Walk 115','Energy','bolt','beat',{bpm:115,energy:0.8},'Brisk walking beat'),
-  N('hiit-150','HIIT 150','Energy','dumbbell','beat',{bpm:150,energy:1.1},'Maximum drive'),
-  N('dance-pulse','Dance Pulse 124','Energy','music','beat',{bpm:124,energy:0.95},'Four-on-the-floor groove'),
-  N('gym-bass','Gym Bass','Energy','dumbbell','beat',{bpm:132,energy:1,bassHeavy:1},'Heavy low end for lifting'),
+  N('workout-128','Workout 128','Energy','dumbbell','beat',{bpm:128,energy:1,style:'edm'},'EDM drop energy — kick, claps, big chords'),
+  N('run-140','Run 140','Energy','bolt','beat',{bpm:140,energy:1,style:'run'},'Pulsing bass locked to your stride'),
+  N('power-walk','Power Walk 115','Energy','bolt','beat',{bpm:115,energy:0.8,style:'funk'},'Funky bass and shakers, strut pace'),
+  N('hiit-150','HIIT 150','Energy','dumbbell','beat',{bpm:150,energy:1.1,style:'hiit'},'Aggressive double-kick interval drive'),
+  N('dance-pulse','Dance Pulse 124','Energy','music','beat',{bpm:124,energy:0.95,style:'house'},'House piano chords, offbeat hats'),
+  N('gym-bass','Gym Bass','Energy','dumbbell','beat',{bpm:132,energy:1,bassHeavy:1,style:'trap'},'Heavy 808s and rolling hats for lifting'),
   N('morning-energy','Morning Energy','Energy','sun','arp',{notes:[440,523.25,659.25,783.99],step:0.42,wave:'triangle'},'Bright wake-up pattern'),
-  N('sprint-beat','Sprint Beat 160','Energy','bolt','beat',{bpm:160,energy:1.1},'All-out intervals'),
-  N('boxing-rhythm','Boxing Rhythm','Energy','dumbbell','beat',{bpm:120,energy:0.9},'Punch-the-beat timing'),
-  N('cardio-chords','Cardio Chords','Energy','heart','beat',{bpm:126,energy:0.85,chords:1},'Beat plus bright chords'),
+  N('sprint-beat','Sprint Beat 160','Energy','bolt','beat',{bpm:160,energy:1.1,style:'dnb'},'Fast breakbeat, sprint fuel'),
+  N('boxing-rhythm','Boxing Rhythm','Energy','dumbbell','beat',{bpm:120,energy:0.9,style:'boxing'},'Jab, cross, hook — punch combos'),
+  N('cardio-chords','Cardio Chords','Energy','heart','beat',{bpm:126,energy:0.85,chords:1,style:'pop'},'Bright pop chords that lift you'),
   // Nature
   N('forest-birds','Forest Birds','Nature','bird','chirp',{base:2900,rate:0.5,noise:0.12},'Morning forest'),
   N('morning-birds','Morning Birds','Nature','sun','chirp',{base:3400,rate:0.7,noise:0.08},'Bright dawn chorus'),
@@ -107,7 +107,7 @@ const SOUNDS = [
   N('ambient-pluck','Acoustic Guitar','Music','music','guitar',{root:220},'Fingerpicked acoustic guitar'),
   N('music-box','Music Box','Music','star','arp',{notes:[1046.5,1318.5,1568,1318.5],step:0.95,wave:'sine',soft:1},'Tiny bell melody'),
   N('warm-synth','Warm Synth Pad','Music','heart','pad',{root:164.81,slow:0.06},'Analog warmth'),
-  N('lofi-beat','Lo-Fi Beat','Music','music','beat',{bpm:82,energy:0.45,chords:1},'Dusty slow groove'),
+  N('lofi-beat','Lo-Fi Beat','Music','music','beat',{bpm:82,energy:0.45,chords:1,style:'lofi'},'Dusty slow groove, soft chords'),
   N('celestial-pad','Celestial Pad','Music','sparkle','pad',{root:261.63,slow:0.035},'Heavenly slow chords'),
   N('happy-plucks','Happy Plucks','Music','sun','arp',{notes:[523.25,587.33,659.25,783.99],step:0.55,wave:'triangle'},'Light and cheerful'),
   N('night-jazz','Warm Trumpet','Music','moon','trumpet',{root:233.08},'Soft late-night trumpet phrases'),
@@ -579,41 +579,130 @@ class Layer {
     src.connect(f); f.connect(g); g.connect(this.gain);
     src.start(t0, Math.random()*2); src.stop(t0 + 0.08);
   }
+  clap(t0, amp){
+    for (let i = 0; i < 3; i++){
+      const src = ctx.createBufferSource(); src.buffer = noiseBuffers.white;
+      const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1600; f.Q.value = 1.4;
+      const g = ctx.createGain(); const at = t0 + i * 0.018;
+      g.gain.setValueAtTime(amp, at);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + (i === 2 ? 0.22 : 0.05));
+      src.connect(f); f.connect(g); g.connect(this.gain);
+      src.start(at, Math.random() * 2); src.stop(at + 0.3);
+    }
+  }
+  snare(t0, amp){
+    const src = ctx.createBufferSource(); src.buffer = noiseBuffers.white;
+    const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1400;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(amp, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.16);
+    src.connect(f); f.connect(g); g.connect(this.gain);
+    src.start(t0, Math.random() * 2); src.stop(t0 + 0.2);
+    const o = ctx.createOscillator(), og = ctx.createGain();
+    o.frequency.value = 190;
+    og.gain.setValueAtTime(amp * 0.6, t0);
+    og.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.09);
+    o.connect(og); og.connect(this.gain); o.start(t0); o.stop(t0 + 0.1);
+  }
+  bassNote(t0, freq, amp, dur, wave = 'sawtooth', cutoff = 700){
+    const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = wave; o.frequency.value = freq;
+    f.type = 'lowpass'; f.Q.value = 4;
+    f.frequency.setValueAtTime(cutoff, t0);
+    f.frequency.exponentialRampToValueAtTime(Math.max(120, cutoff * 0.35), t0 + dur);
+    g.gain.setValueAtTime(amp, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(f); f.connect(g); g.connect(this.gain);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  stab(t0, freqs, amp, dur, wave = 'sawtooth'){
+    freqs.forEach(fr => [-6, 6].forEach(det => {
+      const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      o.type = wave; o.frequency.value = fr; o.detune.value = det;
+      f.type = 'lowpass'; f.frequency.value = 2600;
+      g.gain.setValueAtTime(amp / freqs.length, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(f); f.connect(g); g.connect(this.gain);
+      o.start(t0); o.stop(t0 + dur + 0.05);
+    }));
+  }
   beat(p){
-    const spb = 60 / p.bpm / 2; // 8th notes
-    const energy = p.energy || 1;
-    const bassNotes = [55, 55, 65.41, 49];
-    const arpNotes = [440, 523.25, 659.25, 523.25, 587.33, 659.25, 783.99, 659.25];
+    const spb = 60 / p.bpm / 2;               // 8th-note steps, 16 per bar
+    const e = p.energy || 1, style = p.style || 'edm';
+    const roots = [55, 43.65, 65.41, 49];    // Am F C G
+    const chords = [[220,261.63,329.63],[174.61,220,261.63],[261.63,329.63,392],[196,246.94,293.66]];
+    const arpNotes = [440,523.25,659.25,880,659.25,523.25,587.33,783.99];
     let step = 0, nextTime = ctx.currentTime + 0.06;
     const schedule = () => { if (this.stopped) return;
       if (nextTime < ctx.currentTime - 0.3) nextTime = ctx.currentTime + 0.06;
       while (nextTime < ctx.currentTime + 0.25){
-        const t0 = nextTime;
-        if (step % 2 === 0) this.kick(t0, 0.75 * energy);
-        this.hat(t0 + spb/2, (step % 2 ? 0.16 : 0.10) * energy);
-        if (step % 2 === 0){
-          const bf = bassNotes[Math.floor(step/8) % 4] * (p.bassHeavy ? 0.75 : 1);
-          const o = ctx.createOscillator(), g = ctx.createGain();
-          o.type = 'sine'; o.frequency.value = bf;
-          g.gain.setValueAtTime(0.34 * energy, t0);
-          g.gain.exponentialRampToValueAtTime(0.0001, t0 + spb*1.8);
-          o.connect(g); g.connect(this.gain); o.start(t0); o.stop(t0 + spb*2);
-        }
-        if (energy > 0.4){
-          const o = ctx.createOscillator(), g = ctx.createGain();
-          o.type = 'triangle'; o.frequency.value = arpNotes[step % 8];
-          g.gain.setValueAtTime(0.07 * energy, t0);
-          g.gain.exponentialRampToValueAtTime(0.0001, t0 + spb*0.95);
-          o.connect(g); g.connect(this.gain); o.start(t0); o.stop(t0 + spb);
-        }
-        if (p.chords && step % 16 === 0){
-          [261.63, 329.63, 392].forEach(f => {
-            const o = ctx.createOscillator(), g = ctx.createGain();
-            o.type = 'triangle'; o.frequency.value = f;
-            g.gain.setValueAtTime(0.05, t0);
-            g.gain.exponentialRampToValueAtTime(0.0001, t0 + spb*14);
-            o.connect(g); g.connect(this.gain); o.start(t0); o.stop(t0 + spb*15);
-          });
+        const t0 = nextTime, s = step % 16, bar = Math.floor(step / 16) % 4;
+        const root = roots[bar], chord = chords[bar];
+        const quarter = s % 4 === 0, offbeat = s % 4 === 2;
+        if (style === 'edm'){
+          if (quarter) this.kick(t0, 0.85 * e);
+          if (s === 4 || s === 12) this.clap(t0, 0.30 * e);
+          if (offbeat) this.hat(t0, 0.20 * e);
+          if (s % 2 === 0) this.bassNote(t0, root * 2, 0.20 * e, spb * 0.9, 'sawtooth', 900);
+          if (s === 0 || s === 6 || s === 10) this.stab(t0, chord.map(f => f * 2), 0.16 * e, spb * 1.6);
+        } else if (style === 'run'){
+          if (quarter) this.kick(t0, 0.7 * e);
+          if (s % 2 === 0) this.hat(t0, 0.13 * e); else this.hat(t0, 0.07 * e);
+          this.bassNote(t0, root * 2, 0.16 * e, spb * 0.8, 'square', 600);   // stride pulse
+          if (s % 4 === 0) this.stab(t0, [arpNotes[(step >> 2) % 8]], 0.10 * e, spb * 2, 'triangle');
+        } else if (style === 'funk'){
+          if (s === 0 || s === 7 || s === 10) this.kick(t0, 0.65 * e);
+          if (s === 4 || s === 12) this.snare(t0, 0.28 * e);
+          this.hat(t0, (s % 2 ? 0.16 : 0.09) * e);
+          const funkLine = [1,0,1,0, 1.5,0,1,0, 1,0,1.189,0, 1.498,0,1.189,0];
+          if (funkLine[s]) this.bassNote(t0, root * 2 * funkLine[s], 0.30 * e, spb * 0.85, 'triangle', 1100);
+          if (s === 6 || s === 14) this.stab(t0, chord, 0.10 * e, spb * 0.7, 'triangle');
+        } else if (style === 'hiit'){
+          if (s % 2 === 0) this.kick(t0, 0.9 * e);
+          if (s === 14) this.kick(t0 + spb / 2, 0.7 * e);
+          if (s === 4 || s === 12) this.clap(t0, 0.34 * e);
+          this.hat(t0 + spb / 2, 0.14 * e);
+          if (s % 4 === 2) this.bassNote(t0, root, 0.34 * e, spb * 1.7, 'sawtooth', 500);
+        } else if (style === 'house'){
+          if (quarter) this.kick(t0, 0.78 * e);
+          if (offbeat) this.hat(t0, 0.24 * e);
+          if (s === 4 || s === 12) this.clap(t0, 0.22 * e);
+          if (s === 0 || s === 3 || s === 6 || s === 10 || s === 12)
+            chord.forEach(f => this.pianoNote(f * 2, 0.055 * e, t0 - ctx.currentTime));
+          if (s % 2 === 0) this.bassNote(t0, root * 2, 0.15 * e, spb * 0.8, 'sine', 500);
+        } else if (style === 'trap'){
+          if (s === 0 || s === 10) this.bassNote(t0, root, 0.55 * e, spb * 5, 'sine', 220);  // 808
+          if (s === 8) this.snare(t0, 0.32 * e);
+          this.hat(t0, 0.11 * e);
+          if (s === 14) for (let i = 0; i < 4; i++) this.hat(t0 + i * spb / 4, 0.10 * e);      // hat roll
+          if (s === 0) this.stab(t0, chord, 0.07 * e, spb * 7, 'triangle');
+        } else if (style === 'dnb'){
+          if (s === 0 || s === 10) this.kick(t0, 0.8 * e);
+          if (s === 4 || s === 12) this.snare(t0, 0.36 * e);
+          this.hat(t0, (s % 2 ? 0.17 : 0.10) * e);
+          if (s % 8 === 0) this.bassNote(t0, root, 0.36 * e, spb * 6, 'sawtooth', 420);
+        } else if (style === 'boxing'){
+          if (s === 0 || s === 3 || s === 6) this.kick(t0, 0.85 * e);          // jab jab cross
+          if (s === 10) this.snare(t0, 0.4 * e);                               // hook
+          if (s === 12) this.clap(t0, 0.3 * e);
+          if (s % 4 === 0) this.hat(t0, 0.12 * e);
+          if (s === 0) this.bassNote(t0, root, 0.3 * e, spb * 3, 'sine', 300);
+        } else if (style === 'pop'){
+          if (quarter) this.kick(t0, 0.68 * e);
+          if (s === 4 || s === 12) this.clap(t0, 0.26 * e);
+          if (s % 2 === 0) this.hat(t0, 0.10 * e);
+          if (s === 0 || s === 8) this.stab(t0, chord.map(f => f * 2), 0.15 * e, spb * 3.4, 'triangle');
+          this.stab(t0, [chord[s % 3] * 4], 0.06 * e, spb * 0.9, 'sine');
+          if (s % 4 === 0) this.bassNote(t0, root * 2, 0.18 * e, spb * 1.8, 'triangle', 700);
+        } else if (style === 'lofi'){
+          if (s === 0 || s === 10) this.kick(t0, 0.5 * e + 0.1);
+          if (s === 4 || s === 12) this.snare(t0, 0.20);
+          if (s % 2 === 0) this.hat(t0, 0.07);
+          if (s === 0) chord.forEach(f => this.pianoNote(f, 0.07, t0 - ctx.currentTime));
+          if (s === 0) this.bassNote(t0, root * 2, 0.16, spb * 6, 'sine', 400);
+        } else { // soft
+          if (quarter) this.kick(t0, 0.35);
+          if (offbeat) this.hat(t0, 0.05);
         }
         nextTime += spb; step++;
       }
