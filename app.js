@@ -840,7 +840,7 @@ function renderMixes(){
   bindSoundRows($('#currentMix'));
   $('#savedMixes').innerHTML = state.saved.length ? state.saved.map((m, i) => `
     <div class="row">
-      <span class="ic" style="background:var(--purple-soft);color:#6d5df6">${icon('heart')}</span>
+      <span class="ic" style="background:var(--purple-soft);color:#8a5a2b">${icon('heart')}</span>
       <span><b>${escapeHtml(m.name)}</b><span class="desc">${m.mix.map(x => byId[x[0]]?.name).filter(Boolean).join(' + ')}</span></span>
       <span class="spacer"></span>
       <button type="button" class="row-play" data-saved="${i}" aria-label="Play ${escapeHtml(m.name)}">${icon('play')}</button>
@@ -869,7 +869,7 @@ function renderMixes(){
                 {name:'Study Flow', mix:PRESETS[0].mix}];
   $('#continueList').innerHTML = cont.map((m, i) => `
     <div class="row">
-      <span class="ic" style="background:var(--purple-soft);color:#6d5df6">${icon('music')}</span>
+      <span class="ic" style="background:var(--purple-soft);color:#8a5a2b">${icon('music')}</span>
       <span><b>${escapeHtml(m.name)}</b><span class="desc">${m.mix.map(x => byId[x[0]]?.name).filter(Boolean).join(' + ')}</span></span>
       <span class="spacer"></span>
       <button type="button" class="row-play" data-cont="${i}" aria-label="Play ${escapeHtml(m.name)}">${icon('play')}</button>
