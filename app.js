@@ -1147,7 +1147,7 @@ function chime(){
   });
 }
 function confetti(){
-  const colors = ['#7dd3fc','#8b7cf6','#e879f9','#fbbf24','#34d399','#f9a8d4'];
+  const colors = ['#eec27a','#c99a5e','#a9743f','#d9a05b','#8a5a2b','#f3d492'];
   for (let i = 0; i < 70; i++){
     const c = document.createElement('span'); c.className = 'confetti';
     c.style.left = Math.random() * 100 + 'vw';

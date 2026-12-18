@@ -505,3 +505,16 @@ body.dark #view-timer::after{background:#33241a}
   width:20px;height:20px;margin:-10px 0 0 -10px;
   filter:drop-shadow(0 4px 8px rgba(169,124,80,.55))}
 .timer-wrap{background:radial-gradient(circle at 50% 42%,rgba(169,124,80,.16),transparent 68%)}
+
+/* ===== Theme v3.2 — kill every purple/blue leftover, splash matches logo ===== */
+#splash,body.dark #splash{background:linear-gradient(160deg,#4e342e,#2e1f14 65%,#241a12)}
+.splash-name,body.dark .splash-name{color:#ffffff}
+.splash-sub,body.dark .splash-sub{color:#ffffff;opacity:.92}
+.splash-logo{box-shadow:0 24px 60px rgba(0,0,0,.45)}
+#timerBtn,#timerBtnFull,body.dark #timerBtn,body.dark #timerBtnFull,
+.ob-btn,.primary-btn,.primary-btn.big,.play-btn{
+  background:linear-gradient(135deg,#a9743f,#7a5230 55%,#5d4037);color:#fff}
+#timerPresets .chip.active{background:linear-gradient(135deg,#c99a5e,#7a5230);color:#fff;border-color:transparent}
+.cute-star .orbit-dot{background:#d9a05b;box-shadow:0 0 10px #d9a05b}
+.cute-star .orbit{border-color:rgba(169,124,80,.45)}
+.cute-star img{box-shadow:0 12px 28px rgba(122,82,48,.38)}
