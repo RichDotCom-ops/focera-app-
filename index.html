@@ -75,7 +75,7 @@
       <div class="nav-row">
         <button type="button" id="playerBack" class="nav-btn" aria-label="Back"></button>
         <span class="nav-title">Now Playing</span>
-        <button type="button" id="playerStop" class="nav-btn text-btn">Stop</button>
+        <span style="display:flex;align-items:center;gap:2px"><button type="button" class="nav-btn set-gear" aria-label="Settings"></button><button type="button" id="playerStop" class="nav-btn text-btn">Stop</button></span>
       </div>
       <div class="star-wrap" aria-hidden="true">
         <svg viewBox="0 0 200 200" class="breathing-star">
@@ -108,7 +108,7 @@
 
     <!-- SOUNDS -->
     <section id="view-sounds" class="view">
-      <h1 class="large-title">Sounds</h1>
+      <div class="home-head"><h1 class="large-title" style="margin:0">Sounds</h1><button type="button" class="icon-btn set-gear" aria-label="Settings"></button></div>
       <p class="lede">Tap a sound to add it. Tap again to remove it.<br>They all play together.</p>
       <input id="search" type="search" placeholder="Search 60 sounds" aria-label="Search sounds">
       <div id="catChips" class="segmented" role="tablist"></div>
@@ -117,7 +117,7 @@
 
     <!-- MIX -->
     <section id="view-mixes" class="view">
-      <h1 class="large-title">Your mix</h1>
+      <div class="home-head"><h1 class="large-title" style="margin:0">Your mix</h1><button type="button" class="icon-btn set-gear" aria-label="Settings"></button></div>
       <p class="lede">Adjust only what you need.</p>
       <div id="currentMix" class="group"></div>
       <div class="save-row">
@@ -133,7 +133,7 @@
 
     <!-- TIMER -->
     <section id="view-timer" class="view">
-      <h1 class="large-title">Focus</h1>
+      <div class="home-head"><h1 class="large-title" style="margin:0">Focus</h1><button type="button" class="icon-btn set-gear" aria-label="Settings"></button></div>
       <p class="lede">One small step at a time.</p>
       <div class="timer-wrap">
         <span class="float-star s1"></span><span class="float-star s2"></span>
@@ -202,10 +202,6 @@
     <button type="button" data-view="timer" class="tab"></button>
   </nav>
 </div>
-<button type="button" id="starGuide" aria-label="Star guide — show me around">
-  <img src="icons/icon.svg" alt="" draggable="false">
-  <span class="guide-badge">?</span>
-</button>
 <div id="toast" class="toast hidden" role="status"></div>
 <script src="app.js?v=15"></script>
 </body>

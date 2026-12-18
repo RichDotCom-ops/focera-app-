@@ -738,6 +738,7 @@ function playSound(id, volume){
   state.volumes[id] = v;
   state.layers.set(id, new Layer(byId[id], v));
   state.paused = false;
+  if (master && ctx && master.gain.value < 0.5){ master.gain.cancelScheduledValues(ctx.currentTime); master.gain.value = 1; }
   refresh();
 }
 function stopSound(id){
@@ -767,12 +768,23 @@ function stopAll(){
   if (mediaEl) mediaEl.pause();
   state.layers.forEach(l => l.stop(0.5));
   state.layers.clear(); state.paused = false; state.nowName = '';
+  if (master && ctx){ master.gain.cancelScheduledValues(ctx.currentTime); master.gain.value = 1; }
   refresh();
 }
 function togglePauseAll(){
-  if (!ctx || !state.layers.size) return;
-  if (state.paused){ ctx.resume(); state.paused = false; }
-  else { ctx.suspend(); state.paused = true; }
+  if (!state.layers.size) return;
+  unlockAudio();
+  if (!ctx) return;
+  if (state.paused){
+    state.paused = false;
+    if (ctx.state !== 'running') ctx.resume();
+    if (master){ master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(1, ctx.currentTime + 0.3); }
+    if (mediaEl){ const pr = mediaEl.play(); if (pr) pr.catch(() => {}); }
+  } else {
+    state.paused = true;
+    if (master){ master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.25); }
+    if (mediaEl) mediaEl.pause();
+  }
   refresh();
 }
 
@@ -968,6 +980,11 @@ function openSettings(){
       <span class="set-txt"><b>Replay welcome screens</b><span>See the intro and tour again</span></span>
       <span class="set-chev">${icon('chev')}</span>
     </button>
+    <button type="button" class="set-row set-btn" id="setTour">
+      <span class="set-ic" style="background:linear-gradient(135deg,#eec27a,#c07f2a)">${icon('sparkle')}</span>
+      <span class="set-txt"><b>Help — show me around</b><span>A 20-second tour of the app</span></span>
+      <span class="set-chev">${icon('chev')}</span>
+    </button>
     <button type="button" class="set-row set-btn" id="setShare">
       <span class="set-ic" style="background:linear-gradient(135deg,#d9a05b,#8d5a2b)">${icon('share')}</span>
       <span class="set-txt"><b>Share Focera</b><span>Send it to a friend who needs calm</span></span>
@@ -987,6 +1004,7 @@ function openSettings(){
     const ob = $('#onboarding'); ob.classList.remove('hidden');
     $('#obPages').scrollTo({left: 0});
   };
+  sheet.querySelector('#setTour').onclick = () => { sheet.remove(); startTour(); };
   sheet.querySelector('#setShare').onclick = async () => {
     const url = location.origin + location.pathname;
     try { if (navigator.share) await navigator.share({title:'Focera', text:'Focera — calm down, focus, sleep. Made for ADHD brains.', url});
@@ -1211,6 +1229,7 @@ function init(){
     toast(dark ? 'Night mode on' : 'Night mode off');
   };
   $('#themeBtn').innerHTML = icon('gear');
+  $$('.set-gear').forEach(b => { b.innerHTML = icon('gear'); b.onclick = openSettings; });
   $('#themeBtn').setAttribute('aria-label','Settings');
   $('#themeBtn').onclick = openSettings;
   $('#nowAdjust').onclick = () => showView('mixes');
@@ -1240,7 +1259,6 @@ function init(){
   }, 500);
   renderModes(); renderTimerPresets(); renderTimer(); refresh();
   initOnboarding(); openSharedMix();
-  $('#starGuide').onclick = startTour;
   $('#shareMix').innerHTML = icon('share') + '<span>Share my mix</span>';
   $('#shareMix').onclick = shareMix;
   $('#nowShare').innerHTML = icon('share') + '<span>Share</span>';
