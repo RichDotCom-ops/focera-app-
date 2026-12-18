@@ -5,9 +5,15 @@
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <circle cx="120" cy="112" r="82" fill="#cfc9ec" opacity=".55"/>
-  <circle cx="400" cy="396" r="92" fill="#f5d67a" opacity=".5"/>
-  <circle cx="408" cy="112" r="42" fill="#b3c69c" opacity=".55"/>
-  <circle cx="108" cy="402" r="38" fill="#f6ddd2" opacity=".85"/>
-  <path d="M256 42c10.8 124.5 79.5 193.2 204 204-124.5 10.8-193.2 79.5-204 204-10.8-124.5-79.5-193.2-204-204 124.5-10.8 193.2-79.5 204-204z" fill="#211d19"/>
+  <circle cx="104" cy="392" r="52" fill="#cfc9ec" opacity=".6"/>
+  <circle cx="414" cy="398" r="40" fill="#b3c69c" opacity=".6"/>
+  <path d="M404 62c3.4 40 25.4 62 65.4 65.4-40 3.4-62 25.4-65.4 65.4-3.4-40-25.4-62-65.4-65.4C378.6 124 400.6 102 404 62z" fill="#211d19"/>
+  <circle cx="246" cy="258" r="128" fill="#f5d67a"/>
+  <g fill="none" stroke="#211d19" stroke-width="13" stroke-linecap="round">
+    <path d="M168 246q17-20 34 0"/>
+    <path d="M290 246q17-20 34 0"/>
+    <path d="M228 292q18 15 36 0"/>
+  </g>
+  <ellipse cx="172" cy="282" rx="17" ry="11" fill="#f2a49a" opacity=".85"/>
+  <ellipse cx="320" cy="282" rx="17" ry="11" fill="#f2a49a" opacity=".85"/>
 </svg>
