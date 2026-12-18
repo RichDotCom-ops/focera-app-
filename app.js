@@ -28,6 +28,7 @@ const ICON_PATHS = {
   star:'<path d="m12 3.2 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.6l-5.2 2.8 1-5.9L3.5 9.4l5.9-.8z" fill="currentColor" stroke="none"/>',
   gear:'<path d="M12 8.2A3.8 3.8 0 1 0 12 15.8 3.8 3.8 0 0 0 12 8.2z"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-2.6-1.5L14 2.5h-4L9.6 5a7.7 7.7 0 0 0-2.6 1.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 0 0 2.6-1.5l2.4 1 2-3.4z"/>',
   share:'<path d="M12 3v13"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>',
+  replay:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>',
   heart:'<path d="M19.8 5.1a5 5 0 0 0-7.1 0l-.7.7-.7-.7a5 5 0 1 0-7.1 7.1l7.8 7.8 7.8-7.8a5 5 0 0 0 0-7.1z" fill="currentColor" stroke="none"/>',
   trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   book:'<path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h13V3.5H7A2.5 2.5 0 0 0 4.5 6z"/><path d="M4.5 19.5A2.5 2.5 0 0 0 7 22h13v-5"/><path d="M15.5 8.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor" stroke="none"/>',
@@ -957,12 +958,21 @@ function openSettings(){
   sheet.id = 'settingsSheet'; sheet.className = 'sheet-backdrop';
   sheet.innerHTML = `<div class="sheet" role="dialog" aria-label="Settings">
     <div class="sheet-title">Settings</div>
-    <label class="toggle-row" style="box-shadow:none;margin-top:14px">
-      <span>Dark mode</span>
-      <input type="checkbox" id="setDark" ${dark ? 'checked' : ''}>
+    <label class="set-row">
+      <span class="set-ic" style="background:linear-gradient(135deg,#c4b5fd,#6d5df6)">${icon('moon')}</span>
+      <span class="set-txt"><b>Dark mode</b><span>Easy on the eyes at night</span></span>
+      <span class="ios-switch"><input type="checkbox" id="setDark" ${dark ? 'checked' : ''}><span class="track"><span class="thumb"></span></span></span>
     </label>
-    <button type="button" class="sheet-btn" id="setReplay">Replay welcome screens</button>
-    <button type="button" class="sheet-btn" id="setShare">Share Focera with a friend</button>
+    <button type="button" class="set-row set-btn" id="setReplay">
+      <span class="set-ic" style="background:linear-gradient(135deg,#7dd3fc,#3b82c4)">${icon('replay')}</span>
+      <span class="set-txt"><b>Replay welcome screens</b><span>See the intro and star tour again</span></span>
+      <span class="set-chev">${icon('chev')}</span>
+    </button>
+    <button type="button" class="set-row set-btn" id="setShare">
+      <span class="set-ic" style="background:linear-gradient(135deg,#f9a8d4,#e879f9)">${icon('share')}</span>
+      <span class="set-txt"><b>Share Focera</b><span>Send it to a friend who needs calm</span></span>
+      <span class="set-chev">${icon('chev')}</span>
+    </button>
     <p class="muted center small" style="margin:16px 0 4px">Focera — music that moves with your mind.<br>60 sounds, made for ADHD brains. No streaks, no scores.</p>
     <button type="button" class="sheet-btn cancel" id="setClose">Done</button>
   </div>`;
