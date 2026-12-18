@@ -917,7 +917,7 @@ function refreshMini(){
 }
 /* ---------- Star guide tour ---------- */
 const TOUR = [
-  {view:'home', title:"Hi Hassan, I'm your star", text:"I'll show you around Focera. It takes 20 seconds. Tap Next when you're ready."},
+  {view:'home', title:"Hi Hassan, I'm your guide", text:"I'll show you around Focera. It takes 20 seconds. Tap Next when you're ready."},
   {view:'home', title:'Home — how does your mind feel?', text:'Tap Calm down, Focus, Get Moving, or Sleep. One tap and the sound starts. That is the whole idea.'},
   {view:'sounds', title:'Sounds — layer anything', text:'60 sounds: rain, fire, wind, piano, guitar, trumpet. Tap to add, tap again to remove. They all play together.'},
   {view:'mixes', title:'Mix — make it yours', text:'Adjust each volume here, save your mix with a name, and share it with a friend as a link.'},
@@ -942,7 +942,7 @@ function startTour(){
       ${i < TOUR.length - 1 ? '<button type="button" class="sheet-btn cancel" id="tourSkip">Skip tour</button>' : ''}
     </div>`;
     sheet.querySelector('#tourNext').onclick = () => {
-      if (i >= TOUR.length - 1) { sheet.remove(); showView('home'); toast('Anytime you need me, tap the star'); return; }
+      if (i >= TOUR.length - 1) { sheet.remove(); showView('home'); toast('Anytime you need me, tap the logo'); return; }
       i++; render();
     };
     const skip = sheet.querySelector('#tourSkip');
@@ -965,7 +965,7 @@ function openSettings(){
     </label>
     <button type="button" class="set-row set-btn" id="setReplay">
       <span class="set-ic" style="background:linear-gradient(135deg,#c99a5e,#7a5230)">${icon('replay')}</span>
-      <span class="set-txt"><b>Replay welcome screens</b><span>See the intro and star tour again</span></span>
+      <span class="set-txt"><b>Replay welcome screens</b><span>See the intro and tour again</span></span>
       <span class="set-chev">${icon('chev')}</span>
     </button>
     <button type="button" class="set-row set-btn" id="setShare">
@@ -1251,7 +1251,7 @@ function init(){
   $$('.cute-star').forEach(star => star.onclick = () => {
     star.classList.remove('pop'); void star.offsetWidth; star.classList.add('pop');
     if (navigator.vibrate) navigator.vibrate(18);
-    const wrap = star.parentElement, colors = ['#7dd3fc','#8b7cf6','#e879f9','#fbbf24','#34d399'];
+    const wrap = star.parentElement, colors = ['#eec27a','#c99a5e','#a9743f','#d9a05b','#8a5a2b'];
     for (let i = 0; i < 12; i++){
       const s = document.createElement('span'); s.className = 'sparkle';
       const a = (i / 12) * Math.PI * 2, d = 56 + Math.random() * 44;

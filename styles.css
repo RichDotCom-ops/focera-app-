@@ -493,3 +493,15 @@ body.dark .splash-name{color:#f5ead9}
 #starGuide img{box-shadow:0 14px 30px rgba(122,82,48,.45)}
 .tour-star{box-shadow:0 10px 24px rgba(122,82,48,.35)}
 .mini{box-shadow:0 16px 44px rgba(122,82,48,.22)}
+
+/* ===== Theme v3.1 — timer matches brown design, no mixed colors ===== */
+#view-timer::before{background:#e6c893}
+#view-timer::after{background:#d9b48a}
+body.dark #view-timer::before{background:#3a2a10}
+body.dark #view-timer::after{background:#33241a}
+.float-star{background:linear-gradient(135deg,#eec27a,#c07f2a);border-radius:50%;
+  clip-path:none;opacity:.7}
+.ring-star{background:linear-gradient(135deg,#f3d492,#c07f2a);clip-path:none;border-radius:50%;
+  width:20px;height:20px;margin:-10px 0 0 -10px;
+  filter:drop-shadow(0 4px 8px rgba(169,124,80,.55))}
+.timer-wrap{background:radial-gradient(circle at 50% 42%,rgba(169,124,80,.16),transparent 68%)}
