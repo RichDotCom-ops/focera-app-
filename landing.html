@@ -85,6 +85,28 @@ footer{border-top:1px solid #eceaf4;margin-top:60px;padding:30px 0 44px;color:va
 footer .wrap{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
 footer .sp{flex:1}
 @media (prefers-reduced-motion:reduce){.hero img.logo,.star{animation:none}}
+
+/* Mobile friendly */
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  nav{padding:16px 0;gap:9px}
+  nav img{width:36px;height:36px;border-radius:10px}
+  nav b{font-size:18px}
+  nav a.link{display:none}
+  nav a.link.open{display:inline-block;margin-left:0;background:linear-gradient(135deg,#6d5df6,#a855f7);
+    color:#fff;padding:10px 16px;border-radius:999px;font-size:14.5px;white-space:nowrap}
+  .hero{padding:38px 0 18px}
+  .hero img.logo{width:96px;height:96px;border-radius:28px}
+  h1{font-size:40px;margin:22px 0 14px}
+  .sub{font-size:16.5px}
+  .cta{flex-direction:column;align-items:stretch;max-width:340px;margin:0 auto}
+  .btn{text-align:center;padding:15px 22px}
+  .phones{gap:20px;padding:40px 0 4px}
+  .phone{width:min(292px,92vw)}
+  section{padding:48px 0 4px}
+  .card{padding:22px}
+  footer .wrap{gap:16px}
+}
 </style>
 </head>
 <body>
@@ -94,7 +116,7 @@ footer .sp{flex:1}
     <a class="link" href="#features">Features</a>
     <a class="link" href="#sounds">Sounds</a>
     <a class="link" href="support.html">Support</a>
-    <a class="link" href="./">Open app</a>
+    <a class="link open" href="./">Open app</a>
   </nav>
 
   <header class="hero">
