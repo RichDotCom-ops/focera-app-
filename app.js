@@ -117,13 +117,13 @@ const byId = Object.fromEntries(SOUNDS.map(s => [s.id, s]));
 const CATS = ['All','Calm','Focus','Sleep','Energy','Nature','Music'];
 
 const MODES = [
-  {id:'calm', name:'Calm down', sub:'Slow your mind', icon:'wind', bg:'var(--purple-soft)', color:'#fff', grad:'linear-gradient(135deg,#a5b4fc,#8b7cf6)',
+  {id:'calm', name:'Calm down', sub:'Slow your mind', icon:'wind', bg:'var(--purple-soft)', color:'#fff', grad:'linear-gradient(135deg,#dcbd93,#b07d45)',
    mix:[['calm-rain',0.7],['calm-pad',0.45]]},
-  {id:'focus', name:'Focus', sub:'One thing at a time', icon:'target', bg:'var(--blue-soft)', color:'#fff', grad:'linear-gradient(135deg,#7dd3fc,#3b82c4)',
+  {id:'focus', name:'Focus', sub:'One thing at a time', icon:'target', bg:'var(--blue-soft)', color:'#fff', grad:'linear-gradient(135deg,#c99a5e,#7a5230)',
    mix:[['brown-noise',0.75],['focus-pad',0.4]]},
   {id:'moving', name:'Get Moving', sub:'Energy to move your body', icon:'bolt', bg:'var(--amber-soft)', color:'#fff', grad:'linear-gradient(135deg,#fcd34d,#f97316)',
    mix:[['workout-128',0.9]]},
-  {id:'sleep', name:'Sleep', sub:'Wind down gently', icon:'moon', bg:'var(--pink-soft)', color:'#fff', grad:'linear-gradient(135deg,#c4b5fd,#6d5df6)',
+  {id:'sleep', name:'Sleep', sub:'Wind down gently', icon:'moon', bg:'var(--pink-soft)', color:'#fff', grad:'linear-gradient(135deg,#a97c50,#4e342e)',
    mix:[['sleep-rain',0.65],['moon-pad',0.4]]},
 ];
 const PRESETS = [
@@ -777,10 +777,10 @@ function togglePauseAll(){
 }
 
 /* ---------- Rendering ---------- */
-const CAT_GRAD = {Calm:'linear-gradient(135deg,#a5b4fc,#8b7cf6)',Focus:'linear-gradient(135deg,#7dd3fc,#3b82c4)',Sleep:'linear-gradient(135deg,#c4b5fd,#6d5df6)',Energy:'linear-gradient(135deg,#fcd34d,#f97316)',Nature:'linear-gradient(135deg,#6ee7b7,#10b981)',Music:'linear-gradient(135deg,#f9a8d4,#e879f9)'};
+const CAT_GRAD = {Calm:'linear-gradient(135deg,#dcbd93,#b07d45)',Focus:'linear-gradient(135deg,#c99a5e,#7a5230)',Sleep:'linear-gradient(135deg,#a97c50,#4e342e)',Energy:'linear-gradient(135deg,#eec27a,#c07f2a)',Nature:'linear-gradient(135deg,#c2b280,#7a6c35)',Music:'linear-gradient(135deg,#d9a05b,#8d5a2b)'};
 const CAT_BG = {Calm:'var(--purple-soft)', Focus:'var(--blue-soft)', Sleep:'var(--purple-soft)',
   Energy:'var(--amber-soft)', Nature:'var(--green-soft)', Music:'var(--pink-soft)'};
-const CAT_COLOR = {Calm:'#6d5df6', Focus:'#3b82c4', Sleep:'#6d5df6', Energy:'#d97706', Nature:'#16a34a', Music:'#c65d9e'};
+const CAT_COLOR = {Calm:'#a9743f', Focus:'#7a5230', Sleep:'#5d4037', Energy:'#b97f26', Nature:'#7a6c35', Music:'#9a6a30'};
 
 function renderModes(){
   $('#modeGrid').innerHTML = MODES.map(m => `
@@ -959,17 +959,17 @@ function openSettings(){
   sheet.innerHTML = `<div class="sheet" role="dialog" aria-label="Settings">
     <div class="sheet-title">Settings</div>
     <label class="set-row">
-      <span class="set-ic" style="background:linear-gradient(135deg,#c4b5fd,#6d5df6)">${icon('moon')}</span>
+      <span class="set-ic" style="background:linear-gradient(135deg,#a97c50,#4e342e)">${icon('moon')}</span>
       <span class="set-txt"><b>Dark mode</b><span>Easy on the eyes at night</span></span>
       <span class="ios-switch"><input type="checkbox" id="setDark" ${dark ? 'checked' : ''}><span class="track"><span class="thumb"></span></span></span>
     </label>
     <button type="button" class="set-row set-btn" id="setReplay">
-      <span class="set-ic" style="background:linear-gradient(135deg,#7dd3fc,#3b82c4)">${icon('replay')}</span>
+      <span class="set-ic" style="background:linear-gradient(135deg,#c99a5e,#7a5230)">${icon('replay')}</span>
       <span class="set-txt"><b>Replay welcome screens</b><span>See the intro and star tour again</span></span>
       <span class="set-chev">${icon('chev')}</span>
     </button>
     <button type="button" class="set-row set-btn" id="setShare">
-      <span class="set-ic" style="background:linear-gradient(135deg,#f9a8d4,#e879f9)">${icon('share')}</span>
+      <span class="set-ic" style="background:linear-gradient(135deg,#d9a05b,#8d5a2b)">${icon('share')}</span>
       <span class="set-txt"><b>Share Focera</b><span>Send it to a friend who needs calm</span></span>
       <span class="set-chev">${icon('chev')}</span>
     </button>

@@ -456,3 +456,40 @@ body.dark .star-wrap{background:linear-gradient(165deg,#241d4d,#1d2c4a)}
 .share-btn{border:var(--border);border-radius:var(--r-md);box-shadow:none}
 #timerPresets .chip{border:var(--border);box-shadow:none}
 .timer-wrap{background:radial-gradient(circle at 50% 42%,rgba(139,124,246,.14),transparent 68%)}
+
+/* ===== Theme v3 — coffee / brown (Hassan's palette) ===== */
+:root{--bg:#f6efe3;--card:#fffdf8;--ink:#2e1f14;--muted:#9c7f63;--line:#e9dcc4;
+  --purple:#7a5230;--purple-soft:#f1e4cd;--blue-soft:#f3e9d2;--pink-soft:#f5e6d3;
+  --green-soft:#efe8cf;--amber-soft:#fbeed3;
+  --shadow:0 2px 6px rgba(122,82,48,.06),0 14px 34px rgba(122,82,48,.09)}
+body.dark{--bg:#171008;--card:#251a10;--ink:#f5ead9;--muted:#bfa586;--line:#3a2a1a;
+  --purple:#d9a05b;--purple-soft:#332412;--blue-soft:#2e2312;--pink-soft:#33231a;
+  --green-soft:#2c2812;--amber-soft:#3a2a10;
+  --shadow:0 2px 6px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35)}
+body{background:
+  radial-gradient(420px 300px at 110% -60px,rgba(217,160,91,.35),transparent 70%),
+  radial-gradient(380px 280px at -30% 240px,rgba(238,194,122,.30),transparent 70%),var(--bg);
+  background-attachment:fixed}
+body.dark{background:
+  radial-gradient(420px 300px at 110% -60px,rgba(169,124,80,.22),transparent 70%),
+  radial-gradient(380px 280px at -30% 240px,rgba(122,82,48,.18),transparent 70%),var(--bg);
+  background-attachment:fixed}
+.primary-btn,.primary-btn.big,.play-btn,#timerBtn,#timerBtnFull,.ob-btn{
+  background:linear-gradient(135deg,#8a5a2b,#5d4037);box-shadow:0 14px 30px rgba(122,82,48,.38)}
+.mode-card .ic,.row .ic{box-shadow:0 8px 18px rgba(122,82,48,.28)}
+.logo{box-shadow:0 8px 18px rgba(122,82,48,.32)}
+.star-wrap{background:linear-gradient(165deg,#f7ead2,#efe0c3)}
+body.dark .star-wrap{background:linear-gradient(165deg,#2e2113,#241a10)}
+#timerPresets .chip.active{background:linear-gradient(135deg,#c99a5e,#8a5a2b 60%,#5d4037)}
+#splash{background:linear-gradient(160deg,#fdf8ee 0%,#f1dfc0 55%,#e6c893 100%)}
+body.dark #splash{background:linear-gradient(160deg,#171008,#2e2113 60%,#3a2a10)}
+.splash-logo{box-shadow:0 24px 60px rgba(122,82,48,.4)}
+.splash-name{color:#2e1f14}
+body.dark .splash-name{color:#f5ead9}
+.splash-sub{color:#8a5a2b}
+.ob-logo{box-shadow:0 26px 60px rgba(122,82,48,.4)}
+.ring-fg{filter:drop-shadow(0 6px 14px rgba(169,124,80,.5))}
+.cute-star img{box-shadow:0 12px 28px rgba(122,82,48,.4)}
+#starGuide img{box-shadow:0 14px 30px rgba(122,82,48,.45)}
+.tour-star{box-shadow:0 10px 24px rgba(122,82,48,.35)}
+.mini{box-shadow:0 16px 44px rgba(122,82,48,.22)}
