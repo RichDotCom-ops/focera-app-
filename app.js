@@ -1160,6 +1160,7 @@ function openSettings(){
   const sheet = document.createElement('div');
   sheet.id = 'settingsSheet'; sheet.className = 'sheet-backdrop';
   sheet.innerHTML = `<div class="sheet" role="dialog" aria-label="Settings">
+    <button type="button" class="sheet-close" id="setCloseX" aria-label="Close settings">${icon('close')}</button>
     <div class="sheet-title">Settings</div>
     <label class="set-row">
       <span class="set-ic" style="background:#f6ddd2;color:#211d19">${icon('heart')}</span>
@@ -1220,6 +1221,7 @@ function openSettings(){
     catch(e){ if (!e || e.name !== 'AbortError'){ try{ await navigator.clipboard.writeText(url); toast('Focera link copied'); }catch(e2){} } }
   };
   sheet.querySelector('#setClose').onclick = () => sheet.remove();
+  sheet.querySelector('#setCloseX').onclick = () => sheet.remove();
   sheet.onclick = e => { if (e.target === sheet) sheet.remove(); };
 }
 /* ---------- Onboarding + share ---------- */

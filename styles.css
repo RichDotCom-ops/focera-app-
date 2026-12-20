@@ -243,6 +243,11 @@ body.dark #timerBtn{background:linear-gradient(135deg,#8b7cf6,#c084fc)}
 .sheet{width:min(480px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;
   background:var(--card);border-radius:26px;padding:20px 16px 14px;
   box-shadow:0 24px 60px rgba(0,0,0,.25);animation:sheetUp .28s cubic-bezier(.2,.9,.3,1.1)}
+.sheet{position:relative}
+.sheet-close{position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;border-radius:50%;
+  background:var(--line);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;z-index:2}
+.sheet-close svg{width:17px;height:17px}
+.sheet-close:active{opacity:.65}
 @keyframes sheetUp{from{transform:translateY(36px);opacity:0}to{transform:none;opacity:1}}
 .sheet-title{font-size:20px;font-weight:800;text-align:center}
 .sheet-btn{width:100%;border:0;background:var(--purple-soft);color:var(--ink);
