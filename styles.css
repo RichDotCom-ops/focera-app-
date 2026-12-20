@@ -268,6 +268,8 @@ body.dark #timerBtn{background:linear-gradient(135deg,#8b7cf6,#c084fc)}
 .ob-page h2{font-size:32px;font-weight:800;letter-spacing:-.03em;margin:0 0 12px}
 .ob-page p{color:var(--muted);font-size:17px;line-height:1.5;margin:0}
 .ob-note{margin-top:18px!important;color:var(--purple)!important;font-weight:700}
+.ob-name-input{margin-top:22px;max-width:320px;text-align:center;font-size:17px;font-weight:600}
+.set-name-input{width:130px!important;flex:0 0 auto;padding:9px 12px!important;font-size:14.5px}
 .ob-dots{display:flex;gap:8px;justify-content:center;margin:18px 0}
 .ob-dots span{width:9px;height:9px;border-radius:50%;background:var(--line);transition:all .25s}
 .ob-dots span.active{width:28px;border-radius:99px;background:var(--purple)}

@@ -1118,7 +1118,7 @@ function refreshMini(){
 }
 /* ---------- Star guide tour ---------- */
 const TOUR = [
-  {view:'home', title:"Hi Hassan, I'm your guide", text:"I'll show you around Focera. It takes 20 seconds. Tap Next when you're ready."},
+  {view:'home', title:"Hi, I'm your guide", text:"I'll show you around Focera. It takes 20 seconds. Tap Next when you're ready."},
   {view:'home', title:'Home — how does your mind feel?', text:'Tap Calm down, Focus, Get Moving, or Sleep. One tap and the sound starts. That is the whole idea.'},
   {view:'sounds', title:'Sounds — layer anything', text:'110 sounds: rain, fire, wind, piano, guitar, trumpet. Tap to add, tap again to remove. They all play together.'},
   {view:'mixes', title:'Mix — make it yours', text:'Adjust each volume here, save your mix with a name, and share it with a friend as a link.'},
@@ -1134,9 +1134,11 @@ function startTour(){
   const render = () => {
     const step = TOUR[i];
     showView(step.view);
+    // Personalize the first step with the name from onboarding (build 8 parity).
+    const title = i === 0 && userName() ? 'Hi ' + escapeHtml(userName()) + ", I'm your guide" : step.title;
     sheet.innerHTML = `<div class="tour-card" role="dialog" aria-label="Star guide">
       <div class="tour-head"><img src="icons/icon.svg" alt="" class="tour-star">
-        <div class="tour-title">${step.title}</div></div>
+        <div class="tour-title">${title}</div></div>
       <p class="tour-text">${step.text}</p>
       <div class="tour-dots">${TOUR.map((_, j) => `<span class="${j === i ? 'active' : ''}"></span>`).join('')}</div>
       <button type="button" class="sheet-btn" id="tourNext">${i >= TOUR.length - 1 ? 'Got it' : 'Next'}</button>
@@ -1159,6 +1161,11 @@ function openSettings(){
   sheet.id = 'settingsSheet'; sheet.className = 'sheet-backdrop';
   sheet.innerHTML = `<div class="sheet" role="dialog" aria-label="Settings">
     <div class="sheet-title">Settings</div>
+    <label class="set-row">
+      <span class="set-ic" style="background:#f6ddd2;color:#211d19">${icon('heart')}</span>
+      <span class="set-txt"><b>Your name</b><span>What Focera calls you</span></span>
+      <input type="text" id="setName" class="set-name-input" placeholder="Your name" maxlength="30" autocomplete="off" value="${escapeHtml(localStorage.getItem('focera-name') || '')}">
+    </label>
     <label class="set-row">
       <span class="set-ic" style="background:#f6ddd2;color:#211d19">${icon('moon')}</span>
       <span class="set-txt"><b>Dark mode</b><span>Easy on the eyes at night</span></span>
@@ -1189,6 +1196,11 @@ function openSettings(){
   </div>`;
   document.body.appendChild(sheet);
   sheet.querySelector('.sheet').scrollTop = 0;
+  sheet.querySelector('#setName').oninput = e => {
+    const v = e.target.value.trim();
+    if (v) localStorage.setItem('focera-name', v); else localStorage.removeItem('focera-name');
+    renderGreeting();
+  };
   sheet.querySelector('#setStart').onclick = () => { sheet.remove(); openStartPicker(); };
   sheet.querySelector('#setDark').onchange = e => {
     document.body.classList.toggle('dark', e.target.checked);
@@ -1222,17 +1234,27 @@ function initOnboarding(){
   $$('[data-ob-icon]').forEach(el => el.innerHTML = icon(el.dataset.obIcon));
   const ob = $('#onboarding'), pages = $('#obPages'), dots = $$('#obDots span'), next = $('#obNext');
   ob.addEventListener('pointerdown', startObPiano);
-  const done = () => { localStorage.setItem('focera-onboarded','1'); ob.classList.add('hidden'); stopObPiano(); };
+  const done = () => { localStorage.setItem('focera-onboarded','1'); ob.classList.add('hidden'); stopObPiano(); renderGreeting(); };
   $('#obSkip').onclick = done;
+  // "What is your name?" page: save as they type (blank is fine).
+  const nameInput = $('#obName');
+  if (nameInput) {
+    nameInput.value = localStorage.getItem('focera-name') || '';
+    nameInput.oninput = () => {
+      const v = nameInput.value.trim();
+      if (v) localStorage.setItem('focera-name', v); else localStorage.removeItem('focera-name');
+    };
+  }
+  const lastPage = dots.length - 1;
   const pageIdx = () => Math.round(pages.scrollLeft / pages.clientWidth);
   pages.onscroll = () => {
     const i = pageIdx();
     dots.forEach((d, j) => d.classList.toggle('active', j === i));
-    next.textContent = i >= 2 ? 'Get started' : 'Next';
+    next.textContent = i >= lastPage ? 'Get started' : 'Next';
   };
   next.onclick = () => {
     const i = pageIdx();
-    if (i >= 2) return done();
+    if (i >= lastPage) return done();
     pages.scrollTo({left: pages.clientWidth * (i + 1), behavior: 'smooth'});
   };
   if (!localStorage.getItem('focera-onboarded')) ob.classList.remove('hidden');
@@ -1418,9 +1440,15 @@ function showView(name){
   refreshMini();
   if (name === 'timer') requestAnimationFrame(renderTimer);
 }
-function init(){
+/* ---------- Your name (asked in onboarding, editable in Settings) ---------- */
+function userName(){ return (localStorage.getItem('focera-name') || '').trim(); }
+function renderGreeting(){
   const h = new Date().getHours();
-  $('#greeting').innerHTML = (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + ',<br>Hassan';
+  const nm = userName();
+  $('#greeting').innerHTML = (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + (nm ? ',<br>' + escapeHtml(nm) : '');
+}
+function init(){
+  renderGreeting();
   const tabs = [['home','Home'],['music','Sounds'],['layers','Mix'],['clock','Timer']];
   $$('.tab').forEach((t, i) => { t.innerHTML = icon(tabs[i][0]) + '<span>' + tabs[i][1] + '</span>'; t.onclick = () => showView(t.dataset.view); });
   const dark = localStorage.getItem('focera-theme') === 'dark' ||
@@ -1490,7 +1518,7 @@ function init(){
   $('#nowShare').innerHTML = icon('share') + '<span>Share</span>';
   $('#nowShare').onclick = shareMix;
   // Cute star: tap for a bounce, sparkles, and encouragement.
-  const cues = ['You got this, Hassan.','One small step at a time.','Breathe in… breathe out.','No pressure. Just begin.','Your brain is doing great.','Tap me again, I dare you.'];
+  const cues = [(userName() ? 'You got this, ' + userName() + '.' : 'You got this.'),'One small step at a time.','Breathe in… breathe out.','No pressure. Just begin.','Your brain is doing great.','Tap me again, I dare you.'];
   let cueIdx = 0;
   $$('.cute-star').forEach(star => star.onclick = () => {
     star.classList.remove('pop'); void star.offsetWidth; star.classList.add('pop');
